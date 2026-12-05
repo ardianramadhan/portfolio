@@ -54,20 +54,24 @@ export default function SocialLinks({ detailed = false, className = '' }: Social
     )
   }
 
+  // Hero: ikon berjejer saja, nama layanan untuk screen reader & tooltip
   return (
-    <ul className={`flex flex-wrap gap-x-6 gap-y-2 ${className}`}>
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
       {items.map((item) => (
         <li key={item.label}>
           <a
             href={item.href}
             data-track="contact"
             data-track-label={item.label}
-            className="group inline-flex min-h-11 items-center gap-2 font-pixel text-label underline decoration-4 underline-offset-[6px] hover:bg-checker hover:no-underline"
+            title={item.label}
+            className="group grid size-12 place-items-center border-[3px] border-transparent hover:border-ink hover:bg-checker"
             {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
-            <PixelSprite map={item.icon} size={2} className="shrink-0 hover-bob" />
-            {item.label}
-            {newTab(item.external)}
+            <PixelSprite map={item.icon} size={3} className="hover-bob" />
+            <span className="sr-only">
+              {item.label}
+              {item.external ? ' (buka di tab baru)' : ''}
+            </span>
           </a>
         </li>
       ))}

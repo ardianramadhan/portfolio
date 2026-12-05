@@ -41,11 +41,11 @@ export default function Hero() {
             </p>
             <p className="mt-4 max-w-[52ch] text-body-lg">{profile.summary}</p>
 
-            <div className="mt-8 flex flex-wrap gap-5 p-1">
-              <PixelButton href="#proyek" data-track="cta_click" data-track-label="Lihat proyek (hero)">
-                <span aria-hidden>▶</span> LIHAT PROYEK
+            <div className="mt-8 grid grid-cols-2 gap-4 p-1 sm:flex sm:flex-wrap sm:gap-5">
+              <PixelButton href="#proyek" className="max-sm:w-full max-sm:gap-2 max-sm:px-2 max-sm:text-[10px]" data-track="cta_click" data-track-label="Lihat proyek (hero)">
+                <span aria-hidden className="max-sm:hidden">▶</span> LIHAT PROYEK
               </PixelButton>
-              <PixelButton href="#kontak" variant="secondary" data-track="cta_click" data-track-label="Hubungi saya (hero)">
+              <PixelButton href="#kontak" variant="secondary" className="max-sm:w-full max-sm:gap-2 max-sm:px-2 max-sm:text-[10px]" data-track="cta_click" data-track-label="Hubungi saya (hero)">
                 HUBUNGI SAYA
               </PixelButton>
             </div>

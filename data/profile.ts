@@ -23,7 +23,7 @@ export const profile = {
   company: 'Amazing Group',
 
   // URL situs setelah deploy. Bisa juga diisi lewat env NEXT_PUBLIC_SITE_URL.
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://awaludhi-ardian.vercel.app',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://ardiandev.vercel.app',
 
   // Taruh foto di public/ lalu isi path-nya, mis. '/foto.jpg'. Kosong = placeholder papan catur.
   photo: '/1705634295442.jpg',

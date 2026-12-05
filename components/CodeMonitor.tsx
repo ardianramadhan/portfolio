@@ -223,7 +223,7 @@ export default function CodeMonitor({ size = 18 }: { size?: number }) {
   // Reduced motion: tampilkan adegan pertama yang sudah selesai, tanpa gerak
   const cycle = SCENE_TICKS + GLITCH_TICKS
   const sceneIndex = reducedMotion ? 0 : Math.floor(tick / cycle) % SCENES.length
-  const local = reducedMotion ? SCENE_TICKS : tick % cycle
+  const local = reducedMotion ? SCENE_TICKS - 1 : tick % cycle
   const scene = SCENES[sceneIndex]
 
   const grid = blank()

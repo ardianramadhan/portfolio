@@ -96,6 +96,13 @@ body {
   );
 }
 
+/* Ruang untuk bottom navbar di mobile (lihat Navbar.tsx) */
+@media (max-width: 1023.98px) {
+  body:has(nav[aria-label="Navigasi bawah"]) {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}
+
 /* ===== Cetak (halaman /cv) ===== */
 @page {
   size: A4;
@@ -165,6 +172,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .glitch-bars { display: none; }
+  .drift { display: none; } /* awan diam akan menutupi teks hero */
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal-pending { opacity: 1; transform: none; }
 }
