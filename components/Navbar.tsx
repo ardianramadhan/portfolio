@@ -97,7 +97,7 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="hidden lg:block">
-          <PixelButton href={profile.cvPath} download>
+          <PixelButton href={profile.cvPath} download data-track="file_download" data-track-label="CV (navbar)">
             UNDUH CV
           </PixelButton>
         </div>
@@ -139,7 +139,7 @@ export default function Navbar() {
             </li>
           ))}
           <li className="mt-4 px-1 pb-2">
-            <PixelButton href={profile.cvPath} download className="w-full">
+            <PixelButton href={profile.cvPath} download className="w-full" data-track="file_download" data-track-label="CV (menu mobile)">
               UNDUH CV
             </PixelButton>
           </li>

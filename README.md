@@ -19,6 +19,7 @@ Perintah lain:
 | `npm run build` | Build situs statis ke folder `out/` |
 | `npm run lint` | Cek kode dengan ESLint |
 | `npx serve out` | Pratinjau hasil build |
+| `node scripts/generate-assets.mjs` (OG image) | Gambar pratinjau share, ikut memakai avatar dari `data/sprites.ts` |
 | `npm run cv` | Build lalu cetak halaman `/cv` menjadi `public/cv.pdf` (butuh Google Chrome/Edge; path bisa diatur lewat env `CHROME_PATH`) |
 | `node scripts/generate-assets.mjs` | Buat ulang `public/og-image.png` |
 
@@ -83,8 +84,32 @@ Salin `.env.example` ke `.env.local` untuk lokal, dan isi variabel yang sama di 
 
 | Variabel | Isi |
 | --- | --- |
-| `NEXT_PUBLIC_FORMSPREE_ID` | ID form Formspree. Buat form di [formspree.io](https://formspree.io), salin bagian akhir endpoint (`https://formspree.io/f/`**`xyzabcd`**). Tanpa ID ini, form menampilkan pesan agar pengunjung mengirim email langsung. |
+| `NEXT_PUBLIC_FORMSPREE_ID` | ID form Formspree. Buat form di [formspree.io](https://formspree.io), salin bagian akhir endpoint (`https://formspree.io/f/`**`xyzabcd`**). Default-nya sudah diisi di `data/profile.ts` (`formspreeId`), jadi variabel ini opsional. |
 | `NEXT_PUBLIC_SITE_URL` | URL situs final, mis. `https://awaludhi.dev` (tanpa `/` di akhir). Dipakai untuk metadata, Open Graph, `sitemap.xml`, dan `robots.txt`. |
+
+### Iklan & analitik (opsional)
+
+Isi variabel berikut di Vercel untuk mengaktifkan tracking. Kalau kosong, tidak ada script pihak ketiga yang dimuat.
+
+| Variabel | Isi |
+| --- | --- |
+| `NEXT_PUBLIC_GA_ID` | Measurement ID Google Analytics 4 (`G-XXXXXXXXXX`) |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | ID Google Ads (`AW-123456789`) |
+| `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL` | Label konversi Google Ads untuk lead (form kontak terkirim) |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Pixel ID dari Meta Events Manager |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Kode verifikasi Google Search Console (metode HTML tag) |
+
+Event yang dikirim otomatis (GA4 → Meta Pixel):
+
+| Event | Kapan | Meta Pixel |
+| --- | --- | --- |
+| `generate_lead` | Form kontak berhasil terkirim (+ konversi Google Ads) | `Lead` |
+| `contact` | Klik LinkedIn, GitHub, Email, WhatsApp, Instagram | `Contact` |
+| `file_download` | Klik unduh CV | `ViewContent` |
+| `cta_click` | Klik tombol di hero | custom |
+| `outbound_project` | Klik Live Demo / Source di halaman proyek | custom |
+
+Untuk melacak elemen baru, cukup beri atribut `data-track="nama_event"` (dan opsional `data-track-label`).
 
 Kedua nilai ini memang publik (masuk ke bundle browser). Jangan taruh secret lain dengan awalan `NEXT_PUBLIC_`.
 

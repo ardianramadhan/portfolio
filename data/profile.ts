@@ -54,6 +54,40 @@ export const profile = {
 
   cvPath: '/cv.pdf',
 
+  // SEO: judul ±60 karakter dan deskripsi ±155 karakter supaya tidak terpotong di hasil Google
+  seo: {
+    title: 'Awaludhi Ardian — Fullstack & AI Engineer (Laravel, Next.js)',
+    description:
+      'Fullstack & AI Engineer di Bogor. Membangun web, mobile & integrasi AI untuk bisnis: Laravel, Next.js, Node, API, webhook, CRM, POS & payment gateway.',
+    keywords: [
+      'Awaludhi Ardian',
+      'Fullstack Developer',
+      'Fullstack Developer Bogor',
+      'AI Engineer',
+      'Laravel Developer',
+      'Next.js Developer',
+      'Node.js Developer',
+      'Programmer Bogor',
+      'Software Engineer Indonesia',
+      'jasa pembuatan website',
+      'jasa pembuatan aplikasi',
+      'jasa pembuatan aplikasi mobile',
+      'pembuatan sistem CRM',
+      'aplikasi POS kasir',
+      'website crowdfunding donasi',
+      'integrasi API',
+      'integrasi payment gateway Midtrans',
+      'integrasi WhatsApp',
+      'integrasi AI',
+      'webhook',
+      'sinkronisasi data',
+      'portofolio programmer',
+    ],
+  },
+
+  // ID form Formspree untuk form kontak (publik, aman ditulis di sini). Bisa ditimpa lewat env NEXT_PUBLIC_FORMSPREE_ID.
+  formspreeId: process.env.NEXT_PUBLIC_FORMSPREE_ID || 'xpprzwwp',
+
   skills: [
     { title: 'FRONTEND', items: ['Next.js', 'TypeScript', 'React', 'JavaScript', 'HTML/CSS', 'Tailwind'] },
     {

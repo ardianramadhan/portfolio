@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Press_Start_2P } from 'next/font/google'
+import Analytics from '@/components/Analytics'
 import { profile } from '@/data/profile'
 import './globals.css'
 
@@ -17,15 +18,30 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
 })
 
-const title = `${profile.name} — ${profile.role}`
-const description = `Portofolio ${profile.name}, ${profile.role} di ${profile.location}. ${profile.summary}`
+const { title, description, keywords } = profile.seo
+const ogImage = { url: '/og-image.png', width: 1200, height: 630, alt: `${profile.name} — ${profile.role}` }
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title,
+  title: { default: title, template: `%s | ${profile.name}` },
   description,
+  keywords,
+  applicationName: `${profile.name} — Portofolio`,
   authors: [{ name: profile.name, url: profile.links.linkedin }],
+  creator: profile.name,
+  publisher: profile.name,
+  category: 'technology',
   alternates: { canonical: '/' },
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
+  // Isi env NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION dengan kode dari Google Search Console
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     type: 'profile',
     locale: 'id_ID',
@@ -33,13 +49,16 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title,
     description,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: `${profile.name} — portofolio pixel art` }],
+    images: [ogImage],
+    firstName: 'Awaludhi',
+    lastName: 'Ardian',
+    username: 'ardianramadhan',
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/og-image.png'],
+    images: [ogImage],
   },
 }
 
@@ -58,6 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Lewati ke konten
         </a>
         {children}
+        <Analytics />
       </body>
     </html>
   )

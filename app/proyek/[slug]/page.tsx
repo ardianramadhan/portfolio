@@ -23,14 +23,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = getProject((await params).slug)
   if (!project) return {}
-  const title = `${project.title} — Proyek ${profile.name}`
+  const title = `${project.title} — Proyek`
   const images = project.image ? [{ url: project.image, width: 1280, height: 720, alt: project.title }] : undefined
   return {
     title,
     description: project.summary,
+    keywords: [project.title, ...project.categories, ...project.stack, profile.name],
     alternates: { canonical: `/proyek/${project.slug}` },
-    openGraph: { type: 'article', url: `/proyek/${project.slug}`, title, description: project.summary, images },
-    twitter: { card: 'summary_large_image', title, description: project.summary, images: images?.map((i) => i.url) },
+    openGraph: { type: 'article', url: `/proyek/${project.slug}`, title: `${title} | ${profile.name}`, description: project.summary, images },
+    twitter: { card: 'summary_large_image', title: `${title} | ${profile.name}`, description: project.summary, images: images?.map((i) => i.url) },
   }
 }
 
@@ -42,9 +43,39 @@ export default async function ProjectDetail({ params }: Params) {
   const prev = projects[index - 1]
   const next = projects[index + 1]
   const number = String(index + 1).padStart(2, '0')
+  const url = `${profile.siteUrl}/proyek/${project.slug}`
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${url}#proyek`,
+        name: project.title,
+        description: project.description,
+        url,
+        image: project.image ? `${profile.siteUrl}${project.image}` : undefined,
+        keywords: project.stack.join(', '),
+        genre: project.categories.join(', '),
+        creator: { '@type': 'Person', name: profile.name, url: profile.siteUrl },
+        ...(project.demoUrl ? { sameAs: project.demoUrl } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Beranda', item: profile.siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Proyek', item: `${profile.siteUrl}/#proyek` },
+          { '@type': 'ListItem', position: 3, name: project.title, item: url },
+        ],
+      },
+    ],
+  }
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <Navbar />
       <main id="konten" tabIndex={-1} className="outline-none">
         <article aria-labelledby="proyek-judul">
@@ -72,13 +103,13 @@ export default async function ProjectDetail({ params }: Params) {
               {(project.demoUrl || project.sourceUrl) && (
                 <div className="mt-8 flex flex-wrap gap-5 p-1">
                   {project.demoUrl && (
-                    <PixelButton href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                    <PixelButton href={project.demoUrl} target="_blank" rel="noopener noreferrer" data-track="outbound_project" data-track-label={`Live demo: ${project.slug}`}>
                       <span aria-hidden>▶</span> LIVE DEMO <span aria-hidden>↗</span>
                       <span className="sr-only">(buka di tab baru)</span>
                     </PixelButton>
                   )}
                   {project.sourceUrl && (
-                    <PixelButton href={project.sourceUrl} variant="secondary" target="_blank" rel="noopener noreferrer">
+                    <PixelButton href={project.sourceUrl} variant="secondary" target="_blank" rel="noopener noreferrer" data-track="outbound_project" data-track-label={`Source: ${project.slug}`}>
                       SOURCE CODE <span aria-hidden>↗</span>
                       <span className="sr-only">(buka di tab baru)</span>
                     </PixelButton>

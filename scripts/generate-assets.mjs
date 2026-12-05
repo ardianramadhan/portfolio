@@ -2,7 +2,7 @@
 // Jalankan: node scripts/generate-assets.mjs
 // Tanpa dependensi: PNG ditulis langsung dengan zlib bawaan Node.
 
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 
 const PUBLIC = new URL('../public/', import.meta.url)
@@ -119,6 +119,20 @@ rect(760, 330, 14, 14, PALETTE.b)
 rect(1130, 360, 12, 12, PALETTE.g)
 rect(1060, 76, 16, 16, PALETTE.p)
 rect(820, 440, 14, 14, PALETTE.o)
+
+// Avatar pixel (dibaca dari data/sprites.ts supaya selalu sama dengan logo di situs)
+const spritesSrc = readFileSync(new URL('../data/sprites.ts', import.meta.url), 'utf8')
+const avatarPalette = Object.fromEntries(
+  [...spritesSrc.slice(spritesSrc.indexOf('AVATAR_PALETTE')).split('} as const')[0].matchAll(/([A-Za-z]): '(#[0-9a-fA-F]{6})'/g)].map((m) => [m[1], m[2]]),
+)
+const avatarMap = spritesSrc.slice(spritesSrc.indexOf('export const AVATAR = [')).split(']')[0].match(/'([A-Za-z]+)'/g).map((r) => r.slice(1, -1))
+const AV_SIZE = 6
+const AV_X = 640
+const AV_Y = 178
+rect(AV_X - 4, AV_Y - 4, 16 * AV_SIZE + 8, 16 * AV_SIZE + 8, '#000000')
+rect(AV_X + 16 * AV_SIZE + 4, AV_Y + 4, 6, 16 * AV_SIZE + 6, '#000000') // bayangan
+rect(AV_X + 4, AV_Y + 16 * AV_SIZE + 4, 16 * AV_SIZE + 6, 6, '#000000')
+avatarMap.forEach((row, y) => [...row].forEach((c, x) => rect(AV_X + x * AV_SIZE, AV_Y + y * AV_SIZE, AV_SIZE, AV_SIZE, avatarPalette[c])))
 
 // ---------- Encoder PNG ----------
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {

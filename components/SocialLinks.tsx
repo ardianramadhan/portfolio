@@ -34,6 +34,8 @@ export default function SocialLinks({ detailed = false, className = '' }: Social
           <li key={item.label}>
             <a
               href={item.href}
+              data-track="contact"
+              data-track-label={item.label}
               className="group -mx-2 flex items-center gap-4 px-2 py-2 hover:bg-checker"
               {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
@@ -58,6 +60,8 @@ export default function SocialLinks({ detailed = false, className = '' }: Social
         <li key={item.label}>
           <a
             href={item.href}
+            data-track="contact"
+            data-track-label={item.label}
             className="group inline-flex min-h-11 items-center gap-2 font-pixel text-label underline decoration-4 underline-offset-[6px] hover:bg-checker hover:no-underline"
             {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >

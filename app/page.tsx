@@ -8,19 +8,47 @@ import Projects from '@/components/Projects'
 import Skills from '@/components/Skills'
 import { profile } from '@/data/profile'
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
+// Structured data: halaman profil + situs + orang (untuk Google rich results)
+const person = {
   '@type': 'Person',
+  '@id': `${profile.siteUrl}/#person`,
   name: profile.name,
+  alternateName: 'Ardian Ramadhan',
   jobTitle: profile.role,
   description: profile.summary,
   url: profile.siteUrl,
+  image: `${profile.siteUrl}${profile.photo}`,
   email: `mailto:${profile.links.email}`,
+  telephone: '+6282128454137',
   worksFor: { '@type': 'Organization', name: profile.company },
   address: { '@type': 'PostalAddress', addressLocality: 'Kota Bogor', addressRegion: 'Jawa Barat', addressCountry: 'ID' },
-  telephone: '+6282128454137',
   sameAs: [profile.links.linkedin, profile.links.github, profile.links.instagram],
   knowsAbout: profile.skills.flatMap((group) => group.items),
+}
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    {
+      '@type': 'WebSite',
+      '@id': `${profile.siteUrl}/#website`,
+      url: profile.siteUrl,
+      name: `${profile.name} — Portofolio`,
+      inLanguage: 'id-ID',
+      publisher: { '@id': person['@id'] },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${profile.siteUrl}/#profile`,
+      url: profile.siteUrl,
+      name: profile.seo.title,
+      description: profile.seo.description,
+      inLanguage: 'id-ID',
+      isPartOf: { '@id': `${profile.siteUrl}/#website` },
+      mainEntity: { '@id': person['@id'] },
+    },
+  ],
 }
 
 export default function Home() {

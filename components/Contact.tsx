@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { profile } from '@/data/profile'
+import { track } from '@/lib/analytics'
 import { SPRITES } from '@/data/sprites'
 import PixelButton from './PixelButton'
 import PixelCard from './PixelCard'
@@ -9,7 +10,7 @@ import Reveal from './Reveal'
 import SectionHeader from './SectionHeader'
 import SocialLinks from './SocialLinks'
 
-const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID
+const FORMSPREE_ID = profile.formspreeId
 
 type Field = 'name' | 'email' | 'message'
 type Errors = Partial<Record<Field, string>>
@@ -77,6 +78,7 @@ export default function Contact() {
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       form.reset()
+      track('generate_lead', { method: 'contact_form' })
       setStatus('success')
       setStatusText('Pesan terkirim. Terima kasih! Saya akan membalas dalam 1–2 hari kerja.')
     } catch {

@@ -7,7 +7,7 @@ import { projects } from '@/data/projects'
 
 // Versi cetak CV. public/cv.pdf dibuat dari halaman ini lewat `npm run cv`.
 export const metadata: Metadata = {
-  title: `CV — ${profile.name}`,
+  title: 'CV',
   description: `Curriculum vitae ${profile.name}, ${profile.role}.`,
   robots: { index: false },
 }
@@ -40,7 +40,7 @@ export default function CvPage() {
         <Link href="/" className={pixelButtonClass('secondary')}>
           <span aria-hidden>◀</span> BERANDA
         </Link>
-        <a href={profile.cvPath} download className={pixelButtonClass('primary')}>
+        <a href={profile.cvPath} download className={pixelButtonClass('primary')} data-track="file_download" data-track-label="CV (halaman cv)">
           UNDUH PDF
         </a>
       </div>
