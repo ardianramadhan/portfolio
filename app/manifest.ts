@@ -6,7 +6,7 @@ export const dynamic = 'force-static'
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${profile.name} — Portofolio`,
-    short_name: profile.shortName,
+    short_name: profile.brand,
     description: profile.seo.description,
     start_url: '/',
     display: 'standalone',

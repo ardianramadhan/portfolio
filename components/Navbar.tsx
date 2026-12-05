@@ -62,7 +62,7 @@ export default function Navbar() {
             <span className="block border-[3px] border-ink shadow-[3px_3px_0_#000]">
               <PixelSprite map={AVATAR} palette={AVATAR_PALETTE} size={2.5} className="hover-bob" />
             </span>
-            {profile.shortName}.EXE
+            {profile.brand}
           </Link>
 
           {/* Desktop */}

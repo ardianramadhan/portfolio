@@ -22,6 +22,8 @@ const whatsappNumber = '6282128454137'
 export const profile = {
   name: 'Awaludhi Ardian',
   shortName: 'AWALUDHI',
+  // Nama brand di logo navbar (sama dengan domain ardiandev.vercel.app)
+  brand: 'ARDIANDEV',
   role: 'Fullstack & AI Engineer',
   summary:
     'Membangun web, mobile & integrasi AI untuk sistem bisnis. Spesialis API, webhook & sinkronisasi data dengan Laravel, Next.js, dan Node.',
