@@ -9,6 +9,12 @@ export type ExperienceItem = {
   description: string
 }
 
+// Ambil ID dari nilai env Formspree, baik berupa ID maupun URL endpoint lengkap
+function formspreeIdFrom(value?: string) {
+  const trimmed = value?.trim().replace(/\/+$/, '') ?? ''
+  return trimmed.split('/f/').pop() ?? ''
+}
+
 const githubUsername = 'ardianramadhan'
 const email = 'ardian.ramadhan0312@gmail.com'
 const whatsappNumber = '6282128454137'
@@ -85,8 +91,9 @@ export const profile = {
     ],
   },
 
-  // ID form Formspree untuk form kontak (publik, aman ditulis di sini). Bisa ditimpa lewat env NEXT_PUBLIC_FORMSPREE_ID.
-  formspreeId: process.env.NEXT_PUBLIC_FORMSPREE_ID || 'xpprzwwp',
+  // ID form Formspree untuk form kontak (publik, aman ditulis di sini). Bisa ditimpa lewat env NEXT_PUBLIC_FORMSPREE_ID,
+  // yang boleh berisi ID saja (xpprzwwp) maupun URL lengkap (https://formspree.io/f/xpprzwwp).
+  formspreeId: formspreeIdFrom(process.env.NEXT_PUBLIC_FORMSPREE_ID) || 'xpprzwwp',
 
   skills: [
     { title: 'FRONTEND', items: ['Next.js', 'TypeScript', 'React', 'JavaScript', 'HTML/CSS', 'Tailwind'] },
