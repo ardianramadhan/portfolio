@@ -1,6 +1,5 @@
 import { profile } from '@/data/profile'
 import { SPRITES } from '@/data/sprites'
-import { pixelButtonClass } from './PixelButton'
 import PixelCard from './PixelCard'
 import PixelSprite from './PixelSprite'
 import Reveal from './Reveal'
@@ -15,10 +14,9 @@ const EQ_BARS = [
   { height: 'h-6', delay: '0.6s' },
 ]
 
-/** Kartu musik bergaya kaset. Tidak memakai embed Spotify: tombolnya membuka lagu di Spotify. */
+/** Kartu musik bergaya kaset dengan pemutar Spotify di dalam bingkai pixel. */
 export default function NowPlaying() {
   const { spotifyTrackId, title, artist, album, year } = profile.music
-  const spotifyUrl = `https://open.spotify.com/track/${spotifyTrackId}`
 
   return (
     <Reveal id="musik" aria-labelledby="musik-title" className="border-b-4 border-ink">
@@ -46,19 +44,17 @@ export default function NowPlaying() {
             </div>
 
             <div className="mt-6 border-t-4 border-dashed border-ink pt-6">
-              <div className="p-1">
-                <a
-                  href={spotifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={pixelButtonClass('primary', 'group max-sm:w-full max-sm:gap-2 max-sm:px-3 max-sm:text-[10px]')}
-                  data-track="music_play"
-                  data-track-label={`${artist} - ${title}`}
-                >
-                  <PixelSprite map={SPRITES.spotify} size={3} className="hover-bob shrink-0" />
-                  DENGARKAN DI SPOTIFY <span aria-hidden>↗</span>
-                  <span className="sr-only">(buka di tab baru)</span>
-                </a>
+              {/* Bingkai pixel; latar hitam menutup sudut membulat bawaan Spotify */}
+              <div className="border-4 border-ink bg-ink">
+                <iframe
+                  title={`Pemutar Spotify: ${title} – ${artist}`}
+                  src={`https://open.spotify.com/embed/track/${spotifyTrackId}?utm_source=generator&theme=0`}
+                  width="100%"
+                  height="152"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                  className="block h-[152px] w-full rounded-xl"
+                />
               </div>
             </div>
           </PixelCard>
