@@ -13,6 +13,7 @@ import SectionHeader from './SectionHeader'
 // Spotify Embed iFrame API: https://developer.spotify.com/documentation/embeds/references/iframe-api
 type SpotifyController = {
   play: () => void
+  seek: (seconds: number) => void
   addListener: (event: 'ready' | 'playback_update', cb: (e: { data: { isPaused: boolean } }) => void) => void
   destroy: () => void
 }
@@ -40,6 +41,12 @@ const EQ_BARS = [
   { height: 'h-7', delay: '0.45s' },
   { height: 'h-6', delay: '0.6s' },
 ]
+
+/** Putar dari 00:00 (bukan melanjutkan posisi terakhir) */
+function playFromStart(c: SpotifyController) {
+  c.seek(0)
+  c.play()
+}
 
 /** BONUS STAGE: mini game Bug Runner yang memutar lagu di pemutar Spotify saat menang. */
 export default function NowPlaying() {
@@ -69,7 +76,7 @@ export default function NowPlaying() {
           setReady(true)
           if (pendingPlay.current) {
             pendingPlay.current = false
-            c.play()
+            playFromStart(c)
           }
         })
         c.addListener('playback_update', (e) => {
@@ -105,7 +112,7 @@ export default function NowPlaying() {
   // Dipanggil saat game dimenangkan (atau tombol lewati)
   const playMusic = useCallback(() => {
     track('music_play', { label: `${artist} - ${title}` })
-    if (controllerRef.current && ready) controllerRef.current.play()
+    if (controllerRef.current && ready) playFromStart(controllerRef.current)
     else pendingPlay.current = true
     document.getElementById('pemutar-musik')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     // Sebagian browser (mis. Safari) tetap memblokir putar otomatis: tampilkan petunjuk
@@ -133,7 +140,7 @@ export default function NowPlaying() {
           {/* Kartu lagu */}
           <PixelCard id="pemutar-musik" className="scroll-mt-24 p-5 md:p-8">
             <div className="flex items-center gap-5">
-              <PixelSprite map={SPRITES.cassette} size={5} className={`shrink-0 ${isPlaying ? 'bob' : ''}`} />
+              <PixelSprite map={SPRITES.spotify} size={5} label="Logo Spotify" className={`shrink-0 ${isPlaying ? 'bob' : ''}`} />
               <div className="min-w-0 flex-1">
                 <p className="font-pixel text-label">{isPlaying ? 'NOW PLAYING' : 'TRACK 01'}</p>
                 <p className="mt-2 text-body-lg font-bold leading-snug">{title}</p>
