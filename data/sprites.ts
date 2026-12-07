@@ -24,6 +24,10 @@ export const SPRITES = {
   github: ['...kkkkkk...','.kkkkkkkkkk.','.kwkkkkkkwk.','kkwwkkkkwwkk','kkwwwwwwwwkk','kwwwwwwwwwwk','kwwwwwwwwwwk','kkwwwwwwwwkk','kkkwwwwwwkkk','kwwkwwwwkkkk','.kkkwwwwkkk.','...kwwwwk...'],
   email: ['............','............','kkkkkkkkkkkk','kkyyyyyyyykk','kykyyyyyykyk','kyykyyyykyyk','kyyykyykyyyk','kyyyykkyyyyk','kyyyyyyyyyyk','kkkkkkkkkkkk','............','............'],
   whatsapp: ['...gggggg...','.gggggggggg.','.gwwggggggg.','ggwwwggggggg','ggwwgggggggg','gggwwggggggg','ggggwwgwwggg','gggggwwwwggg','gggggggggggg','.gggggggggg.','gggggggggg..','gg..gggg....'],
+  // Section musik
+  cassette: ['kkkkkkkkkkkkkkkk','knnnnnnnnnnnnnnk','knyyyyyyyyyyyynk','knykkkyyyykkkynk','knykwkyyyykwkynk','knykkkyyyykkkynk','knyyyyyyyyyyyynk','knnnnnnnnnnnnnnk','knnnkkkkkkkknnnk','kkkkkkkkkkkkkkkk'],
+  coffee: ['.kkkkkkkkkkk....','.kcccocccock....','.kwwwwwwwwwkkk..','.kwwrrwrrwwk.k..','.kwwrrrrrwwk.k..','.kwwwrrrwwwk.k..','.kwwwwrwwwwkkk..','..kwwwwwwwk.....','...kkkkkkk......','sssssssssssss...'],
+  steam: ['.s...s...s.','s...s...s..','.s...s...s.','..s...s...s'],
   instagram: ['.pppppppppp.','p..........p','p........p.p','r...rrrr...r','r..r....r..r','r..r....r..r','o..o....o..o','o..o....o..o','o...oooo...o','y..........y','y..........y','.yyyyyyyyyy.'],
 }
 

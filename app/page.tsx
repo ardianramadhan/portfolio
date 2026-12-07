@@ -4,6 +4,7 @@ import Experience from '@/components/Experience'
 import Footer from '@/components/Footer'
 import Hero from '@/components/Hero'
 import Navbar from '@/components/Navbar'
+import NowPlaying from '@/components/NowPlaying'
 import Projects from '@/components/Projects'
 import Skills from '@/components/Skills'
 import { profile } from '@/data/profile'
@@ -67,6 +68,7 @@ export default function Home() {
         <Projects />
         <Experience />
         <Contact />
+        <NowPlaying />
       </main>
       <Footer />
     </>

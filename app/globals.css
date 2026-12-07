@@ -118,6 +118,7 @@ body {
 .bob   { animation: bob 1.2s steps(2) infinite; }      @keyframes bob { 50% { transform: translateY(-8px) } }
 .blink { animation: blink 1s steps(1) infinite; }     @keyframes blink { 50% { opacity: 0 } }
 .drift { animation: drift 24s steps(48) infinite; }
+.steam { animation: steam 1.6s steps(4) infinite; } @keyframes steam { from { transform: translateY(6px); opacity: 1 } to { transform: translateY(-10px); opacity: 0.2 } }
 .group:hover .hover-bob, .group:focus-visible .hover-bob { animation: bob 0.6s steps(2) infinite; }   @keyframes drift { from { transform: translateX(-200px) } to { transform: translateX(110vw) } }
 
 @keyframes pixin {

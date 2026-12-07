@@ -62,6 +62,15 @@ export const profile = {
 
   cvPath: '/cv.pdf',
 
+  // Section musik di bagian bawah. ID dari link Spotify: open.spotify.com/track/<ID>
+  music: {
+    spotifyTrackId: '6s2yqZbiPNPL1B2IeCMsUA',
+    title: 'The End.',
+    artist: 'My Chemical Romance',
+    album: 'The Black Parade',
+    year: 2006,
+  },
+
   // SEO: judul ±60 karakter dan deskripsi ±155 karakter supaya tidak terpotong di hasil Google
   seo: {
     title: 'Awaludhi Ardian — Fullstack & AI Engineer (Laravel, Next.js)',
