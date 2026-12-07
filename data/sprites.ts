@@ -28,6 +28,11 @@ export const SPRITES = {
   cassette: ['kkkkkkkkkkkkkkkk','knnnnnnnnnnnnnnk','knyyyyyyyyyyyynk','knykkkyyyykkkynk','knykwkyyyykwkynk','knykkkyyyykkkynk','knyyyyyyyyyyyynk','knnnnnnnnnnnnnnk','knnnkkkkkkkknnnk','kkkkkkkkkkkkkkkk'],
   coffee: ['.kkkkkkkkkkk....','.kcccocccock....','.kwwwwwwwwwkkk..','.kwwrrwrrwwk.k..','.kwwrrrrrwwk.k..','.kwwwrrrwwwk.k..','.kwwwwrwwwwkkk..','..kwwwwwwwk.....','...kkkkkkk......','sssssssssssss...'],
   spotify: ['...gggggg...','.gggggggggg.','.gggggggggg.','gggkkkkkkggg','ggkggggggkgg','gggggggggggg','ggggkkkkkggg','gggkgggggkgg','gggggggggggg','.gggkkkkggg.','.ggkggggkgg.','...gggggg...'],
+  // Mini game Bug Runner
+  bug: ['.k...k.','..k.k..','.rrrrr.','krkrkrk','.rrrrr.','k.k.k.k'],
+  error: ['rrrrrrrr','rwrrrrwr','rrwrrwrr','rrrwwrrr','rrrwwrrr','rrwrrwrr','rwrrrrwr','rrrrrrrr'],
+  coffeeItem: ['.s.s..','......','kkkkk.','kcccckk','kwwwk.k','kwwwkkk','.kkk...'],
+  cloudSmall: ['..ss..','.ssss.','ssssss'],
   steam: ['.s...s...s.','s...s...s..','.s...s...s.','..s...s...s'],
   instagram: ['.pppppppppp.','p..........p','p........p.p','r...rrrr...r','r..r....r..r','r..r....r..r','o..o....o..o','o..o....o..o','o...oooo...o','y..........y','y..........y','.yyyyyyyyyy.'],
 }
