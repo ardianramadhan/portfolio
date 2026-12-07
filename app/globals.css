@@ -122,32 +122,7 @@ body {
 .eq { transform-origin: bottom; animation: eq 0.9s steps(3) infinite alternate; } @keyframes eq { from { transform: scaleY(0.35) } to { transform: scaleY(1) } }
 .group:hover .hover-bob, .group:focus-visible .hover-bob { animation: bob 0.6s steps(2) infinite; }   @keyframes drift { from { transform: translateX(-200px) } to { transform: translateX(110vw) } }
 
-@keyframes pixin {
-  from { opacity: 0; transform: translateY(32px); clip-path: inset(0 0 100% 0) }
-  to   { opacity: 1; transform: none; clip-path: inset(0) }
-}
-
-/* Reveal berbasis scroll. Range diakhiri di "entry", bukan "cover", supaya
-   section yang pendek atau berada di paling bawah tetap mencapai 100%. */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: pixin steps(8) both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
-}
-
-/* Fallback IntersectionObserver (lihat hooks/useReveal.ts).
-   Class ini hanya dipasang lewat JS, jadi tanpa JS konten tetap terlihat. */
-.reveal-pending {
-  opacity: 0;
-  transform: translateY(32px);
-}
-.reveal-pending.reveal-shown {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.5s steps(8), transform 0.5s steps(8);
-}
+/* Reveal section: efek "disusun dari pixel" digambar lewat canvas di hooks/useReveal.ts */
 
 /* Glitch saat carousel proyek berpindah: garis warna palet yang bergeser lalu hilang */
 .glitch-bars {
@@ -176,5 +151,4 @@ body {
   .glitch-bars { display: none; }
   .drift { display: none; } /* awan diam akan menutupi teks hero */
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal-pending { opacity: 1; transform: none; }
 }
