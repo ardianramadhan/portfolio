@@ -131,7 +131,7 @@ body {
   .reveal {
     animation: pixin steps(8) both;
     animation-timeline: view();
-    animation-range: entry 5% entry 80%;
+    animation-range: entry 0% entry 35%;
   }
 }
 

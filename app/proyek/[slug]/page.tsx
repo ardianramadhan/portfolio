@@ -158,7 +158,7 @@ export default async function ProjectDetail({ params }: Params) {
               </div>
 
               {/* Info samping */}
-              <aside className="space-y-8" aria-label="Info proyek">
+              <aside className="order-first space-y-8 lg:order-none" aria-label="Info proyek">
                 {project.stack.length > 0 && (
                   <div className="on-dark bg-ink p-6 text-paper">
                     <h2 className="font-pixel text-label-lg">SKILL & TEKNOLOGI</h2>

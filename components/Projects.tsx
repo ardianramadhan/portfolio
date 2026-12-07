@@ -45,6 +45,7 @@ export default function Projects() {
   const [userPaused, setUserPaused] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
+  const [inView, setInView] = useState(false)
   const [announce, setAnnounce] = useState(false)
   const viewportRef = useRef<HTMLDivElement>(null)
   const pointerStart = useRef<number | null>(null)
@@ -56,7 +57,16 @@ export default function Projects() {
   const maxIndex = Math.max(0, visible.length - perView)
   const current = Math.min(index, maxIndex)
   const positions = maxIndex + 1
-  const autoplayActive = !userPaused && !reducedMotion && positions > 1 && !hovered && !focused
+  const autoplayActive = !userPaused && !reducedMotion && positions > 1 && !hovered && !focused && inView
+
+  // Auto-swipe hanya berjalan saat carousel terlihat, supaya tidak bergerak di luar pandangan
+  useEffect(() => {
+    const el = viewportRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.4 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [visible.length])
 
   function goTo(target: number, manual: boolean) {
     const next = target > maxIndex ? 0 : target < 0 ? maxIndex : target
@@ -96,13 +106,19 @@ export default function Projects() {
       <div className="mx-auto max-w-[1200px] px-4 py-10 md:px-6 md:py-24">
         <SectionHeader id="proyek-title" stage="STAGE 03" title="PROYEK PILIHAN" sprite={SPRITES.chest} />
 
-        <div role="group" aria-label="Filter kategori proyek" className="flex flex-wrap gap-5 p-1">
+        {/* Mobile: satu baris yang bisa digeser; desktop: tombol membungkus ke bawah */}
+        <div
+          role="group"
+          aria-label="Filter kategori proyek"
+          className="-mx-4 flex gap-4 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-5 sm:overflow-visible sm:p-1"
+        >
           {FILTERS.map((f) => (
             <PixelButton
               key={f}
               variant={filter === f ? 'primary' : 'secondary'}
               aria-pressed={filter === f}
               onClick={() => selectFilter(f)}
+              className="shrink-0 max-sm:min-h-10 max-sm:px-3 max-sm:text-label"
             >
               {f}
             </PixelButton>
@@ -213,6 +229,21 @@ export default function Projects() {
                           </div>
                           <h3 className="mt-4 text-body-lg font-bold leading-snug">{project.title}</h3>
                           <p className="mt-2 text-body">{project.summary}</p>
+                          {project.stack.length > 0 && (
+                            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Teknologi">
+                              {project.stack.slice(0, 4).map((tech) => (
+                                <li key={tech} className="border-2 border-ink px-2 py-0.5 text-[13px] font-semibold leading-snug">
+                                  {tech}
+                                </li>
+                              ))}
+                              {project.stack.length > 4 && (
+                                <li className="bg-ink px-2 py-0.5 text-[13px] font-semibold leading-snug text-paper">
+                                  +{project.stack.length - 4}
+                                  <span className="sr-only"> teknologi lain</span>
+                                </li>
+                              )}
+                            </ul>
+                          )}
                           <div className="mt-auto p-1 pt-6">
                             <Link href={`/proyek/${project.slug}`} className={pixelButtonClass('secondary')} draggable={false}>
                               LIHAT DETAIL <span aria-hidden>▶</span>
@@ -232,7 +263,7 @@ export default function Projects() {
 
             {/* Titik posisi */}
             {positions > 1 && (
-              <div className="mt-6 flex flex-wrap justify-center gap-1">
+              <div className="mt-6 hidden flex-wrap justify-center gap-1 sm:flex">
                 {Array.from({ length: positions }, (_, i) => (
                   <button
                     key={i}

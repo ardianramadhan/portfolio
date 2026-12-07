@@ -27,12 +27,12 @@ export default function About() {
           </div>
         </div>
 
-        <ul className="mt-14 grid gap-8 sm:grid-cols-3">
+        <ul className="mt-14 grid grid-cols-3 gap-3 sm:gap-8">
           {profile.stats.map((stat, i) => (
             <li key={stat.label}>
-              <PixelCard inverted={i === 2} className="h-full p-6">
+              <PixelCard inverted={i === 2} className="h-full p-3 sm:p-6">
                 <p className="font-pixel text-h2">{stat.value}</p>
-                <p className="mt-3 text-body-lg">{stat.label}</p>
+                <p className="mt-2 text-[13px] leading-snug sm:mt-3 sm:text-body-lg">{stat.label}</p>
               </PixelCard>
             </li>
           ))}
