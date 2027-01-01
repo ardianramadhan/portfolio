@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { PROJECT_CATEGORIES, projects, type ProjectCategory } from '@/data/projects'
 import ProjectCard from './ProjectCard'
+import { delay } from './ui'
 
 type Filter = 'Semua' | ProjectCategory
 
@@ -39,8 +40,8 @@ export default function ProjectsBrowser() {
       </p>
 
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((project) => (
-          <li key={project.slug}>
+        {visible.map((project, i) => (
+          <li key={project.slug} data-reveal style={delay(i % 3)}>
             <ProjectCard project={project} />
           </li>
         ))}

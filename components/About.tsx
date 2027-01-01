@@ -1,7 +1,7 @@
 import { profile } from '@/data/profile'
 import { TECH_ICONS, techUsage } from '@/lib/tech'
 import BrandIcon from './BrandIcon'
-import { Container, SectionHeading, buttonClass } from './ui'
+import { Container, SectionHeading, buttonClass, delay } from './ui'
 
 export default function About() {
   const usage = techUsage().filter((t) => TECH_ICONS[t.name])
@@ -19,21 +19,23 @@ export default function About() {
           <SectionHeading id="tentang-title" title="Tentang saya" />
           <div className="mt-5 space-y-4 text-ink-2">
             {profile.about.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
+              <p key={i} data-reveal style={delay(i + 1)}>
+                {paragraph}
+              </p>
             ))}
           </div>
-          <a href="#pengalaman" className={buttonClass('secondary', 'mt-7')}>
+          <a href="#pengalaman" data-reveal style={delay(4)} className={buttonClass('secondary', 'mt-7')}>
             Lihat pengalaman kerja
           </a>
         </div>
 
         <div id="skill" className="scroll-mt-24">
           <SectionHeading id="skill-title" title="Skill utama" />
-          <p className="mt-2 text-sm text-ink-2">Panjang bar = jumlah proyek di portofolio ini yang memakai teknologi tersebut.</p>
+          <p data-reveal style={delay(1)} className="mt-2 text-sm text-ink-2">Panjang bar = jumlah proyek di portofolio ini yang memakai teknologi tersebut.</p>
 
           <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-            {top.map((tech) => (
-              <li key={tech.name} className="flex items-center gap-4">
+            {top.map((tech, i) => (
+              <li key={tech.name} data-reveal style={delay(i + 1)} className="flex items-center gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raise">
                   <BrandIcon icon={TECH_ICONS[tech.name]} className="size-5" />
                 </span>
@@ -44,6 +46,7 @@ export default function About() {
                   </div>
                   <div aria-hidden className="mt-2 h-1.5 overflow-hidden rounded-full bg-raise">
                     <div
+                      data-bar
                       className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
                       style={{ width: `${Math.round((tech.count / max) * 100)}%` }}
                     />
@@ -54,7 +57,7 @@ export default function About() {
           </ul>
 
           {others.length > 0 && (
-            <p className="mt-8 border-t border-line pt-5 text-sm leading-relaxed text-ink-2">
+            <p data-reveal style={delay(3)} className="mt-8 border-t border-line pt-5 text-sm leading-relaxed text-ink-2">
               <span className="font-semibold text-ink">Juga: </span>
               {others.join(', ')}
             </p>

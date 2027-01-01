@@ -106,7 +106,7 @@ export default function Contact() {
     <section id="kontak" aria-labelledby="kontak-title" className="py-14 md:py-20">
       <Container>
         {/* Strip ajakan seperti referensi: ikon surat, ajakan, detail kontak */}
-        <div className="grid gap-8 rounded-2xl border border-line bg-card p-6 md:p-8 lg:grid-cols-[1fr_1.7fr] lg:items-center">
+        <div data-reveal className="grid gap-8 rounded-2xl border border-line bg-card p-6 md:p-8 lg:grid-cols-[1fr_1.7fr] lg:items-center">
           <div className="flex gap-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent text-accent-ink">
               <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.7">
@@ -149,6 +149,7 @@ export default function Contact() {
         </div>
 
         <form
+          data-reveal
           noValidate
           onSubmit={handleSubmit}
           aria-labelledby="form-title"

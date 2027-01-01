@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import Analytics from '@/components/Analytics'
+import Motion from '@/components/Motion'
 import { profile } from '@/data/profile'
 import './globals.css'
 
@@ -62,8 +63,8 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-// Pasang tema sebelum halaman tampil (default gelap), supaya tidak berkedip
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}})()`
+// Pasang tema (default gelap) dan mode gerak sebelum halaman tampil, supaya tidak berkedip
+const themeScript = `(function(){var h=document.documentElement;try{var t=localStorage.getItem('theme');h.dataset.theme=t==='light'?'light':'dark'}catch(e){h.dataset.theme='dark'}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('motion');setTimeout(function(){if(!h.dataset.motionReady)h.classList.remove('motion')},3000)}}catch(e){}})()`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -78,7 +79,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Lewati ke konten
         </a>
+        {/* Progress baca (animasi berbasis scroll, lihat globals.css) */}
+        <div aria-hidden className="scroll-progress fixed inset-x-0 top-0 z-[60] h-0.5 bg-gradient-to-r from-accent to-accent-2" />
         {children}
+        <Motion />
         <Analytics />
       </body>
     </html>

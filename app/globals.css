@@ -108,6 +108,65 @@ body {
   opacity: 0.35;
 }
 
+/* ===== Gerak (MOTION 2) =====
+   Kelas .motion dipasang di <html> oleh skrip di layout hanya jika pengguna tidak memilih reduced motion.
+   Elemen [data-reveal] baru disembunyikan saat .motion aktif, lalu Motion.tsx menambah .is-in saat terlihat.
+   Jika skrip gerak gagal jalan dalam 3 detik, .motion dilepas dan semua konten tampil normal. */
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
+  will-change: opacity, transform;
+}
+.motion [data-reveal="zoom"] { transform: scale(0.9); }
+.motion [data-reveal="left"] { transform: translateX(-32px); }
+.motion [data-reveal="right"] { transform: translateX(32px); }
+.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Bar skill terisi dari kiri saat barisnya terlihat */
+.motion [data-bar] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 90ms + 250ms);
+}
+.motion .is-in [data-bar] { transform: scaleX(1); }
+
+/* Kartu angka di hero melayang pelan (menarik mata ke angka kunci) */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.motion .float { animation: float 6s ease-in-out infinite; }
+.motion .float-delay { animation-delay: -3s; }
+
+/* Cincin gradien di sekeliling foto berputar pelan */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.motion .spin-slow { animation: spin-slow 14s linear infinite; }
+
+/* Cahaya ungu di belakang foto bernapas pelan */
+@keyframes breathe {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+.motion .breathe { animation: breathe 9s ease-in-out infinite; }
+
+/* Progress baca di atas halaman: animasi berbasis scroll, tanpa JS */
+.scroll-progress { transform: scaleX(0); transform-origin: left; }
+@supports (animation-timeline: scroll()) {
+  .motion .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes grow-x { to { transform: scaleX(1); } }
+
 /* Ruang untuk bottom navbar di mobile (lihat Navbar.tsx) */
 @media (max-width: 1023.98px) {
   body:has(nav[aria-label="Navigasi bawah"]) {
@@ -136,9 +195,12 @@ body {
   }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  [data-reveal], [data-bar] { opacity: 1 !important; transform: none !important; }
+  .scroll-progress { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  [data-reveal], [data-bar] { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

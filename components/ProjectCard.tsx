@@ -11,7 +11,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       aria-labelledby={`kartu-${project.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-accent-2/60"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-accent-2/60 hover:shadow-[0_24px_50px_-24px_var(--glow)]"
     >
       <Link href={detail} tabIndex={-1} aria-hidden className="block overflow-hidden border-b border-line bg-raise">
         {project.image && (
@@ -21,7 +21,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             width={1280}
             height={720}
             sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw"
-            className="aspect-[16/10] h-auto w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
+            className="aspect-[16/10] h-auto w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.06]"
           />
         )}
       </Link>
