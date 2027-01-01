@@ -3,7 +3,7 @@
 // - slug: huruf kecil dan tanda hubung, unik (dipakai di URL)
 // - summary: satu kalimat untuk kartu di beranda
 // - description, features, stack: tampil di halaman detail
-// - image: path di public/ (mis. '/projects/toko.webp'). Kosong = placeholder papan catur.
+// - image: path di public/ (mis. '/projects/toko.webp'). Kosong = tanpa gambar.
 // - demoUrl / sourceUrl: kosongkan ('') untuk menyembunyikan link.
 // - stack: kosongkan ([]) untuk menyembunyikan bagian teknologi.
 
@@ -19,6 +19,8 @@ export type Project = {
   features: string[]
   stack: string[]
   role?: string
+  /** Ditampilkan besar sebagai studi kasus di beranda */
+  featured?: boolean
   image?: string
   demoUrl?: string
   sourceUrl?: string
@@ -27,6 +29,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'crowdfunding-cinta-quran-foundation',
+    featured: true,
     title: 'Crowdfunding Cinta Quran Foundation + Dashboard',
     categories: ['Web App'],
     summary: 'Situs donasi dan crowdfunding yayasan, lengkap dengan dashboard admin untuk tim.',
@@ -67,6 +70,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'amazing-crm',
+    featured: true,
     title: 'Amazing CRM',
     categories: ['Web App', 'Backend', 'API'],
     summary: 'Customer 360 yang menyatukan kontak dari 4 aplikasi lewat webhook.',
@@ -147,6 +151,27 @@ export const projects: Project[] = [
     sourceUrl: '',
   },
   {
+    slug: 'zakat-management',
+    title: 'Zakat 100%: Zakat Management',
+    categories: ['Web App', 'Backend', 'API'],
+    summary: 'Aplikasi operasional amil zakat: dari pengajuan bantuan sampai penyaluran dan laporan.',
+    description:
+      'Aplikasi untuk amil zakat Cinta Quran Foundation. Calon penerima mengajukan bantuan lewat formulir publik dalam tiga bahasa dan memantau statusnya di portal pemohon. Amil meninjau pengajuan, menilai dan memverifikasi mustahik, menyusun program dan rencana penyaluran, mencatat bukti terima, lalu menyusun laporan. Saldo dana tetap di aplikasi keuangan terpisah yang dihubungi lewat REST bertanda tangan HMAC.',
+    features: [
+      'Formulir pengajuan bantuan bertahap (individu atau kelompok) dalam bahasa Indonesia, Inggris, dan Arab, lengkap dengan unggah dokumen',
+      'Antrean pengajuan untuk amil dengan tab status, penugasan, tag, lokasi di peta, dan ekspor Excel',
+      'Data mustahik terenkripsi, ditampilkan tersamar, dan setiap akses penuh tercatat di audit log',
+      'Asesmen berbobot dengan revisi dan aturan maker-checker yang dijaga trigger database, plus tugas survei lapangan',
+      'Program, rencana penyaluran, bukti terima, pemantauan dampak, serta dokumen PDF (surat pernyataan dan berita acara)',
+      'Portal pemohon dengan login nomor HP dan PIN, timeline status, dan notifikasi',
+      'Multi-organisasi dengan row-level security PostgreSQL, notifikasi realtime, Web Push, dan SSO Launchpad untuk staf',
+    ],
+    stack: ['Laravel 13', 'PHP 8.3', 'Next.js 16', 'React 19', 'TypeScript', 'PostgreSQL (RLS)', 'Redis', 'Laravel Reverb', 'Tiptap', 'Leaflet', 'PWA'],
+    image: '/projects/zakat.webp',
+    demoUrl: '',
+    sourceUrl: '',
+  },
+  {
     slug: 'mastermind-event',
     title: 'Mastermind Event',
     categories: ['Web App'],
@@ -167,7 +192,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'untukumat',
-    title: 'UntukUmat — Crowdfunding Multi Yayasan',
+    title: 'UntukUmat: Crowdfunding Multi Yayasan',
     categories: ['Web App', 'Mobile'],
     summary: 'Crowdfunding untuk banyak yayasan, tersedia di web dan aplikasi mobile native.',
     description:
@@ -206,7 +231,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'zenopod',
-    title: 'Zenopod — Dynamic Island untuk Desktop',
+    featured: true,
+    title: 'Zenopod: Dynamic Island untuk Desktop',
     categories: ['Desktop'],
     summary: 'Kapsul ala Dynamic Island di desktop Windows dan macOS, dengan maskot Zeno.',
     description:
@@ -246,7 +272,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sakulawarga',
-    title: 'Sakulawarga — Keuangan Keluarga',
+    title: 'Sakulawarga: Keuangan Keluarga',
     categories: ['Web App', 'Mobile'],
     summary: 'Keuangan keluarga yang diatur bersama, terasa seperti feed sosial.',
     description:
@@ -267,7 +293,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tokona',
-    title: 'Tokona — POS Kasir F&B',
+    title: 'Tokona: POS Kasir F&B',
     categories: ['Web App', 'Backend'],
     summary: 'SaaS kasir multi-tenant untuk UMKM, dengan mode Retail atau F&B.',
     description:

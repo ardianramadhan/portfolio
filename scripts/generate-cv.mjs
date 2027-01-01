@@ -60,6 +60,9 @@ const { port } = server.address()
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true })
 try {
   const page = await browser.newPage()
+  // CV dicetak dalam tema terang, apa pun pengaturan sistem mesin yang menjalankan script
+  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
+  await page.evaluateOnNewDocument(() => localStorage.setItem('theme', 'light'))
   await page.goto(`http://localhost:${port}/cv`, { waitUntil: 'networkidle0' })
   await page.evaluate(() => document.fonts.ready)
   await page.pdf({ path: PDF_PATH, preferCSSPageSize: true, printBackground: true })

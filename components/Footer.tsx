@@ -1,14 +1,17 @@
 import { profile } from '@/data/profile'
+import { Container } from './ui'
 
 export default function Footer() {
   return (
-    <footer className="bg-paper">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-8 font-pixel text-label sm:flex-row sm:items-center sm:justify-between md:px-6">
-        <p>© 2026 {profile.name}</p>
+    <footer className="border-t border-line py-10">
+      <Container className="flex flex-col gap-4 text-sm text-ink-2 sm:flex-row sm:items-center sm:justify-between">
         <p>
-          THANKS FOR PLAYING<span aria-hidden className="blink">_</span>
+          © 2027 {profile.name}. {profile.location}.
         </p>
-      </div>
+        <a href="#top" className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover:text-ink">
+          Kembali ke atas
+        </a>
+      </Container>
     </footer>
   )
 }

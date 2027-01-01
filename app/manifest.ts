@@ -5,13 +5,13 @@ export const dynamic = 'force-static'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${profile.name} — Portofolio`,
-    short_name: profile.brand,
+    name: `${profile.name}, Portofolio`,
+    short_name: 'Awaludhi',
     description: profile.seo.description,
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#ffffff',
+    background_color: '#f6f3ec',
+    theme_color: '#f6f3ec',
     lang: 'id',
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },

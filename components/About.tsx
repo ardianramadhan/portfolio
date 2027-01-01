@@ -1,43 +1,35 @@
-import Image from 'next/image'
 import { profile } from '@/data/profile'
-import { SPRITES } from '@/data/sprites'
-import PixelCard from './PixelCard'
-import Reveal from './Reveal'
-import SectionHeader from './SectionHeader'
+import { Container, SectionTitle } from './ui'
 
 export default function About() {
   return (
-    <Reveal id="tentang" aria-labelledby="tentang-title" className="border-b-4 border-ink">
-      <div className="mx-auto max-w-[1200px] px-4 py-10 md:px-6 md:py-24">
-        <SectionHeader id="tentang-title" stage="STAGE 01" title="TENTANG SAYA" sprite={SPRITES.heart} />
+    <section id="tentang" aria-labelledby="tentang-title" className="py-16 md:py-24">
+      <Container>
+        <SectionTitle index="03" id="tentang-title" title="Tentang saya" />
 
-        <div className="grid items-start gap-10 md:grid-cols-[280px_1fr]">
-          <PixelCard className="relative aspect-square w-full max-w-[280px] overflow-hidden">
-            {profile.photo ? (
-              <Image src={profile.photo} alt={profile.photoAlt} fill sizes="280px" className="object-cover" />
-            ) : (
-              <div role="img" aria-label="Tempat foto (belum diisi)" className="checker size-full" />
-            )}
-          </PixelCard>
-
-          <div className="space-y-5 text-body-lg">
+        <div className="mt-12 grid gap-14 lg:grid-cols-12 lg:gap-12">
+          {/* Prosa dibaca seperti artikel: serif, baris nyaman */}
+          <div className="space-y-6 font-serif text-[1.3rem] leading-[1.6] lg:col-span-7">
             {profile.about.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
-        </div>
 
-        <ul className="mt-14 grid grid-cols-3 gap-3 sm:gap-8">
-          {profile.stats.map((stat, i) => (
-            <li key={stat.label}>
-              <PixelCard inverted={i === 2} className="h-full p-3 sm:p-6">
-                <p className="font-pixel text-h2">{stat.value}</p>
-                <p className="mt-2 text-[13px] leading-snug sm:mt-3 sm:text-body-lg">{stat.label}</p>
-              </PixelCard>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Reveal>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <h3 className="text-sm font-semibold">Keahlian</h3>
+            <dl className="mt-4 divide-y divide-line border-y border-line">
+              {profile.skills.map((group) => (
+                <div key={group.title} className="py-4">
+                  <dt className="text-sm text-ink-2">
+                    {group.title.charAt(0) + group.title.slice(1).toLowerCase()}
+                  </dt>
+                  <dd className="mt-1 text-[15px] leading-relaxed">{group.items.join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </Container>
+    </section>
   )
 }

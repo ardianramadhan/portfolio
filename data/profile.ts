@@ -22,23 +22,24 @@ const whatsappNumber = '6282128454137'
 export const profile = {
   name: 'Awaludhi Ardian',
   shortName: 'AWALUDHI',
-  // Nama brand di logo navbar (sama dengan domain ardiandev.vercel.app)
-  brand: 'ARDIANDEV',
   role: 'Fullstack & AI Engineer',
   summary:
     'Membangun web, mobile & integrasi AI untuk sistem bisnis. Spesialis API, webhook & sinkronisasi data dengan Laravel, Next.js, dan Node.',
   location: 'Kota Bogor, Jawa Barat',
+  // Kalimat utama di hero, diambil dari bagian Tentang di LinkedIn
+  headline: 'Saya membangun sistem yang membantu tim bekerja dari satu tempat.',
+  currentPosition: 'Senior Information Technology Officer di Amazing Group',
   company: 'Amazing Group',
 
   // URL situs setelah deploy. Bisa juga diisi lewat env NEXT_PUBLIC_SITE_URL.
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://ardiandev.vercel.app',
 
-  // Taruh foto di public/ lalu isi path-nya, mis. '/foto.jpg'. Kosong = placeholder papan catur.
+  // Foto di public/. Sebaiknya minimal 800x800 px agar tajam di layar retina.
   photo: '/1705634295442.jpg',
   photoAlt: 'Foto Awaludhi Ardian',
 
   about: [
-    'Fullstack Developer di Amazing Group. Saya membangun sistem yang membantu tim bekerja dari satu tempat.',
+    'Sejak Agustus 2026 saya menjadi Senior Information Technology Officer di Amazing Group, setelah lebih dari empat tahun di sana sebagai Fullstack Programmer.',
     'Saat ini saya mengembangkan platform CRM & Commerce yang menyatukan beberapa aplikasi (donasi, crowdfunding, event, dan LMS) ke dalam satu sistem: data customer terpadu, POS & kasir, toko online, payment gateway, broadcast WhatsApp, sampai laporan dan dashboard untuk tim sales.',
     'Senang berdiskusi soal arsitektur sistem, integrasi data, dan membangun produk internal yang benar-benar dipakai tim.',
   ],
@@ -62,18 +63,10 @@ export const profile = {
 
   cvPath: '/cv.pdf',
 
-  // Section musik di bagian bawah. ID dari link Spotify: open.spotify.com/track/<ID>
-  music: {
-    spotifyTrackId: '6s2yqZbiPNPL1B2IeCMsUA',
-    title: 'The End.',
-    artist: 'My Chemical Romance',
-    album: 'The Black Parade',
-    year: 2006,
-  },
 
   // SEO: judul ±60 karakter dan deskripsi ±155 karakter supaya tidak terpotong di hasil Google
   seo: {
-    title: 'Awaludhi Ardian — Fullstack & AI Engineer (Laravel, Next.js)',
+    title: 'Awaludhi Ardian, Fullstack & AI Engineer (Laravel, Next.js)',
     description:
       'Fullstack & AI Engineer di Bogor. Membangun web, mobile & integrasi AI untuk bisnis: Laravel, Next.js, Node, API, webhook, CRM, POS & payment gateway.',
     keywords: [
@@ -118,27 +111,27 @@ export const profile = {
 
   experience: [
     {
-      period: 'Agt 2026 — Sekarang',
+      period: 'Agt 2026 – Sekarang',
       role: 'Senior Information Technology Officer',
       organization: 'Amazing Group · Kontrak · Kota Bogor',
       description:
         'Mengembangkan ekosistem aplikasi internal di atas satu platform: Launchpad (SSO staf), CRM Customer 360, POS & Commerce Core, Chat & Bot Broadcast WhatsApp, dan Cinta Quran Call.',
     },
     {
-      period: 'Jun 2022 — Okt 2026',
+      period: 'Jun 2022 – Okt 2026',
       role: 'Fullstack Programmer',
       organization: 'Amazing Group · Kontrak · Kota Bogor',
       description:
         'Membangun situs crowdfunding Cinta Quran Foundation beserta dashboard admin-nya, platform crowdfunding multi-yayasan UntukUmat, dan menjadi backup programmer Mastermind Event.',
     },
     {
-      period: 'Apr 2021 — Jun 2022',
+      period: 'Apr 2021 – Jun 2022',
       role: 'Co-Founder | Back End Developer',
       organization: 'Diginusa Studio · Paruh waktu · Bandung',
       description: 'Ikut mendirikan studio dan menangani pengembangan backend dengan Laravel, termasuk aplikasi crowdfunding Noorwalhayah.',
     },
     {
-      period: 'Jul 2018 — Mar 2021',
+      period: 'Jul 2018 – Mar 2021',
       role: 'Back End Developer',
       organization: 'Aksikode',
       description: 'Pengembangan backend aplikasi dengan Laravel.',

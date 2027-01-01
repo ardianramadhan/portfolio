@@ -1,27 +1,38 @@
 import { profile } from '@/data/profile'
-import { SPRITES } from '@/data/sprites'
-import Reveal from './Reveal'
-import SectionHeader from './SectionHeader'
+import { Container, SectionTitle } from './ui'
 
 export default function Experience() {
   return (
-    <Reveal id="pengalaman" aria-labelledby="pengalaman-title" className="border-b-4 border-ink">
-      <div className="mx-auto max-w-[1200px] px-4 py-10 md:px-6 md:py-24">
-        <SectionHeader id="pengalaman-title" stage="STAGE 04" title="RIWAYAT LEVEL" sprite={SPRITES.flag} />
+    <section id="pengalaman" aria-labelledby="pengalaman-title" className="bg-bg-2 py-16 md:py-24">
+      <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Judul menempel di kiri saat daftar di kanan di-scroll */}
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <SectionTitle
+              index="02"
+              id="pengalaman-title"
+              title="Pengalaman"
+              lead="Sejak 2018 membangun backend dan produk web, dari studio pengembangan di Bandung sampai platform internal Amazing Group."
+            />
+          </div>
+        </div>
 
-        <ol className="ml-2 border-l-4 border-dashed border-ink pl-8 md:pl-12">
+        <ol className="lg:col-span-8">
           {profile.experience.map((item) => (
-            <li key={`${item.period}-${item.role}`} className="relative pb-12 last:pb-0">
-              {/* Penanda kotak 20px, tepat di tengah garis 4px */}
-              <span aria-hidden className="absolute -left-[44px] top-0 size-5 bg-ink md:-left-[60px]" />
-              <p className="font-pixel text-label">{item.period}</p>
-              <h3 className="mt-3 text-body-lg font-bold leading-snug">{item.role}</h3>
-              <p className="mt-1 text-body font-semibold">{item.organization}</p>
-              <p className="mt-2 max-w-[65ch] text-body">{item.description}</p>
+            <li
+              key={`${item.period}-${item.role}`}
+              className="grid gap-x-8 gap-y-2 border-t border-line py-8 first:border-t-0 first:pt-0 md:grid-cols-[10rem_1fr] lg:first:pt-6 lg:first:border-t"
+            >
+              <p className="tabular pt-1 text-sm text-ink-2">{item.period}</p>
+              <div>
+                <h3 className="font-serif text-2xl leading-snug font-medium">{item.role}</h3>
+                <p className="mt-1 text-[15px] font-semibold">{item.organization}</p>
+                <p className="mt-3 max-w-[60ch] text-ink-2">{item.description}</p>
+              </div>
             </li>
           ))}
         </ol>
-      </div>
-    </Reveal>
+      </Container>
+    </section>
   )
 }

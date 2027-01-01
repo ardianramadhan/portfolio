@@ -1,6 +1,6 @@
-# AWALUDHI.EXE — Portofolio Pixel Art
+# Awaludhi Ardian, Portofolio
 
-Website CV portofolio bergaya pixel art 8-bit. Dibuat dengan Next.js (App Router, static export), TypeScript, dan Tailwind CSS v4. Tanpa library animasi.
+Portofolio pribadi bergaya editorial: judul serif Newsreader, isi Plus Jakarta Sans, palet kertas hangat dengan satu aksen hijau tua, serta mode terang dan gelap. Dibuat dengan Next.js (App Router, static export), TypeScript, dan Tailwind CSS v4.
 
 ## Menjalankan di lokal
 
@@ -19,7 +19,7 @@ Perintah lain:
 | `npm run build` | Build situs statis ke folder `out/` |
 | `npm run lint` | Cek kode dengan ESLint |
 | `npx serve out` | Pratinjau hasil build |
-| `node scripts/generate-assets.mjs` (OG image) | Gambar pratinjau share, ikut memakai avatar dari `data/sprites.ts` |
+| `node scripts/generate-assets.mjs` | Buat ulang `public/og-image.png` (gambar pratinjau share) dari nama, peran, foto, dan kalimat utama di `data/profile.ts` |
 | `npm run cv` | Build lalu cetak halaman `/cv` menjadi `public/cv.pdf` (butuh Google Chrome/Edge; path bisa diatur lewat env `CHROME_PATH`) |
 | `node scripts/generate-assets.mjs` | Buat ulang `public/og-image.png` |
 
@@ -51,32 +51,12 @@ Semua teks ada di folder `data/`. Komponen tidak perlu diubah.
 - **`public/cv.pdf`**: dibuat otomatis dari data yang sama (`profile.ts` + `projects.ts`) lewat halaman `/cv`. Setelah mengubah data, jalankan `npm run cv` untuk membuat ulang PDF-nya.
 - **`public/og-image.png`**: gambar pratinjau saat link dibagikan (1200×630). Boleh diganti dengan desain sendiri.
 
-## Menambah sprite
+## Tema & gaya
 
-Sprite didefinisikan di `data/sprites.ts` sebagai array string. Setiap karakter adalah satu pixel:
-
-| Karakter | Warna | Karakter | Warna |
-| --- | --- | --- | --- |
-| `k` | hitam | `g` | hijau |
-| `w` | putih | `b` | biru |
-| `r` | merah | `n` | navy |
-| `o` | oranye | `p` | pink |
-| `y` | kuning | `c` | cokelat |
-| `@` | kuning berkedip | `s` | abu |
-| `.` | transparan | | |
-
-Langkah:
-
-1. Tambahkan entri baru di `SPRITES`, mis. `star: ['..y..', '.yyy.', 'yyyyy', '.yyy.', '..y..']`. Semua baris sebaiknya sama panjang.
-2. Pakai dengan komponen `PixelSprite`:
-
-   ```tsx
-   <PixelSprite map={SPRITES.star} size={8} className="bob" />
-   ```
-
-   `size` adalah ukuran satu pixel dalam px. Isi `label="..."` kalau sprite punya makna (dibaca screen reader); tanpa `label`, sprite dianggap dekorasi.
-
-Warna palet hanya untuk ilustrasi. Teks dan UI tetap hitam-putih.
+- Token warna ada di `app/globals.css` (`:root` untuk terang, `[data-theme="dark"]` untuk gelap). Semua pasangan teks lolos WCAG AA.
+- Tema dipasang sebelum halaman tampil (skrip kecil di `app/layout.tsx`) dan disimpan di `localStorage`; tanpa pilihan, mengikuti pengaturan sistem.
+- Tombol & judul section bernomor ada di `components/ui.tsx`.
+- Proyek dengan `featured: true` di `data/projects.ts` tampil besar sebagai studi kasus di beranda; sisanya di daftar "Proyek lainnya".
 
 ## Environment
 
@@ -126,10 +106,9 @@ Karena `output: 'export'`, hasil build di `out/` juga bisa di-host di hosting st
 
 ```
 app/          layout, halaman utama, proyek/[slug] (detail proyek), 404, sitemap, robots, ikon, globals.css
-components/   Navbar, Hero, About, Skills, Projects, Experience, Contact, Footer,
-              PixelSprite, PixelButton, PixelCard, SectionHeader, Sparkles, SocialLinks, Reveal
-data/         profile.ts, projects.ts, sprites.ts
-hooks/        useReveal.ts (fallback IntersectionObserver)
+components/   Navbar, Hero, Experience, About, Contact, Footer,
+              Work, ThemeToggle, SocialLinks, Analytics, ClickTracker, ui (tombol & judul section)
+data/         profile.ts, projects.ts
 public/       cv.pdf, og-image.png
 scripts/      generate-assets.mjs
 ```

@@ -3,12 +3,8 @@
 import { useState, type FormEvent } from 'react'
 import { profile } from '@/data/profile'
 import { track } from '@/lib/analytics'
-import { SPRITES } from '@/data/sprites'
-import PixelButton from './PixelButton'
-import PixelCard from './PixelCard'
-import Reveal from './Reveal'
-import SectionHeader from './SectionHeader'
 import SocialLinks from './SocialLinks'
+import { Container, SectionTitle, buttonClass } from './ui'
 
 const FORMSPREE_ID = profile.formspreeId
 
@@ -31,8 +27,9 @@ function validate(data: FormData): Errors {
   return errors
 }
 
+// Batas kolom memakai warna teks sekunder agar lolos kontras 3:1 untuk elemen non-teks
 const inputClass =
-  'mt-2 block w-full border-4 border-ink bg-paper px-3 py-2 font-body text-body-lg text-ink aria-[invalid=true]:border-dashed'
+  'mt-2 block w-full rounded-md border border-ink-2 bg-bg px-3.5 py-3 text-base text-ink placeholder:text-ink-2 transition-colors hover:border-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-ink'
 
 export default function Contact() {
   const [errors, setErrors] = useState<Errors>({})
@@ -80,7 +77,7 @@ export default function Contact() {
       form.reset()
       track('generate_lead', { method: 'contact_form' })
       setStatus('success')
-      setStatusText('Pesan terkirim. Terima kasih! Saya akan membalas dalam 1–2 hari kerja.')
+      setStatusText('Pesan terkirim. Terima kasih, saya akan membalas dalam 1–2 hari kerja.')
     } catch {
       setStatus('error')
       setStatusText(`Pesan gagal terkirim. Coba lagi, atau kirim email ke ${profile.links.email}.`)
@@ -101,77 +98,86 @@ export default function Contact() {
   })
 
   return (
-    <Reveal id="kontak" aria-labelledby="kontak-title" className="border-b-4 border-ink">
-      <div className="mx-auto max-w-[1200px] px-4 py-10 md:px-6 md:py-24">
-        <SectionHeader id="kontak-title" stage="STAGE 05" title="KIRIM PESAN?" sprite={SPRITES.mail} />
+    <section id="kontak" aria-labelledby="kontak-title" className="bg-bg-2 py-16 md:py-24">
+      <Container>
+        <SectionTitle
+          index="04"
+          id="kontak-title"
+          title="Ada proyek atau lowongan?"
+          lead="Saya terbuka untuk peran engineering penuh waktu maupun proyek. Biasanya saya membalas dalam 1–2 hari kerja."
+        />
 
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <p className="max-w-[40ch] text-body-lg">
-              Ada proyek atau lowongan? Saya biasanya membalas dalam 1–2 hari kerja.
-            </p>
+        <div className="mt-12 grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <a
+              href={`mailto:${profile.links.email}`}
+              className="font-serif text-[clamp(1.15rem,5.2vw,1.6rem)] leading-snug whitespace-nowrap underline decoration-accent decoration-1 underline-offset-[6px] transition-colors hover:text-accent lg:text-[1.45rem] xl:text-[1.6rem]"
+              data-track="contact"
+              data-track-label="Email (kontak)"
+            >
+              {profile.links.email}
+            </a>
             <SocialLinks detailed className="mt-8" />
           </div>
 
-          <PixelCard className="p-5 md:p-8">
-            <form noValidate onSubmit={handleSubmit} aria-labelledby="kontak-title">
+          <form noValidate onSubmit={handleSubmit} aria-labelledby="kontak-title" className="relative lg:col-span-6 lg:col-start-7">
+            <div className="grid gap-6 sm:grid-cols-2">
               <div>
-                <label htmlFor="kontak-name" className="font-pixel text-label">
-                  NAMA
+                <label htmlFor="kontak-name" className="text-sm font-semibold">
+                  Nama
                 </label>
-                <input type="text" autoComplete="name" required {...fieldProps('name')} />
+                <input type="text" autoComplete="name" required placeholder="Nama Anda" {...fieldProps('name')} />
                 <FieldError field="name" message={errors.name} />
               </div>
-
-              <div className="mt-6">
-                <label htmlFor="kontak-email" className="font-pixel text-label">
-                  EMAIL
+              <div>
+                <label htmlFor="kontak-email" className="text-sm font-semibold">
+                  Email
                 </label>
-                <input type="email" autoComplete="email" inputMode="email" required {...fieldProps('email')} />
+                <input
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  required
+                  placeholder="email@perusahaan.com"
+                  {...fieldProps('email')}
+                />
                 <FieldError field="email" message={errors.email} />
               </div>
+            </div>
 
-              <div className="mt-6">
-                <label htmlFor="kontak-message" className="font-pixel text-label">
-                  PESAN
-                </label>
-                <textarea rows={5} required {...fieldProps('message')} />
-                <FieldError field="message" message={errors.message} />
-              </div>
+            <div className="mt-6">
+              <label htmlFor="kontak-message" className="text-sm font-semibold">
+                Pesan
+              </label>
+              <textarea rows={6} required placeholder="Ceritakan proyek atau posisinya" {...fieldProps('message')} />
+              <FieldError field="message" message={errors.message} />
+            </div>
 
-              {/* Honeypot anti-spam: tidak terlihat dan tidak bisa difokus oleh manusia */}
-              <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                <label htmlFor="kontak-gotcha">Jangan diisi</label>
-                <input id="kontak-gotcha" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
-              </div>
+            {/* Honeypot anti-spam: tidak terlihat dan tidak bisa difokus oleh manusia */}
+            <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+              <label htmlFor="kontak-gotcha">Jangan diisi</label>
+              <input id="kontak-gotcha" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
+            </div>
 
-              <div className="mt-8 p-1">
-                <PixelButton type="submit" disabled={status === 'sending'} className="disabled:cursor-wait">
-                  <span aria-hidden>▶</span> {status === 'sending' ? 'MENGIRIM...' : 'KIRIM'}
-                </PixelButton>
-              </div>
-
-              <p role="status" aria-live="polite" className="mt-6 min-h-[1.25em] text-body-lg">
-                {statusText && (
-                  <>
-                    <span aria-hidden>{status === 'success' ? '[OK] ' : status === 'error' ? '[!] ' : '... '}</span>
-                    {statusText}
-                  </>
-                )}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button type="submit" disabled={status === 'sending'} className={buttonClass('primary', 'disabled:cursor-wait disabled:opacity-70')}>
+                {status === 'sending' ? 'Mengirim...' : 'Kirim pesan'}
+              </button>
+              <p role="status" aria-live="polite" className={`text-[15px] ${status === 'success' ? 'text-accent' : 'text-ink'}`}>
+                {statusText}
               </p>
-            </form>
-          </PixelCard>
+            </div>
+          </form>
         </div>
-      </div>
-    </Reveal>
+      </Container>
+    </section>
   )
 }
 
 function FieldError({ field, message }: { field: Field; message?: string }) {
   if (!message) return null
   return (
-    <p id={`kontak-${field}-error`} className="mt-2 text-body">
-      <span aria-hidden>[!] </span>
+    <p id={`kontak-${field}-error`} className="mt-2 text-sm font-medium">
       {message}
     </p>
   )

@@ -4,9 +4,7 @@ import Experience from '@/components/Experience'
 import Footer from '@/components/Footer'
 import Hero from '@/components/Hero'
 import Navbar from '@/components/Navbar'
-import NowPlaying from '@/components/NowPlaying'
-import Projects from '@/components/Projects'
-import Skills from '@/components/Skills'
+import Work from '@/components/Work'
 import { profile } from '@/data/profile'
 
 // Structured data: halaman profil + situs + orang (untuk Google rich results)
@@ -35,7 +33,7 @@ const personJsonLd = {
       '@type': 'WebSite',
       '@id': `${profile.siteUrl}/#website`,
       url: profile.siteUrl,
-      name: `${profile.name} — Portofolio`,
+      name: `${profile.name}, Portofolio`,
       inLanguage: 'id-ID',
       publisher: { '@id': person['@id'] },
     },
@@ -63,12 +61,10 @@ export default function Home() {
       <Navbar />
       <main id="konten" tabIndex={-1} className="outline-none">
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
+        <Work />
         <Experience />
+        <About />
         <Contact />
-        <NowPlaying />
       </main>
       <Footer />
     </>

@@ -1,9 +1,7 @@
 import { profile } from '@/data/profile'
-import { SPRITES } from '@/data/sprites'
-import PixelSprite from './PixelSprite'
 
 type SocialLinksProps = {
-  /** Tampilkan alamat lengkap (dipakai di section Kontak) */
+  /** Daftar lengkap dengan alamat (dipakai di section Kontak) */
   detailed?: boolean
   className?: string
 }
@@ -11,70 +9,57 @@ type SocialLinksProps = {
 export default function SocialLinks({ detailed = false, className = '' }: SocialLinksProps) {
   const { linkedin, github, githubLabel, email, whatsapp, whatsappLabel, instagram, instagramLabel } = profile.links
   const items = [
-    { label: 'LinkedIn', icon: SPRITES.linkedin, detail: 'linkedin.com/in/awaludhi-ardian', href: linkedin, external: true },
-    { label: 'GitHub', icon: SPRITES.github, detail: githubLabel, href: github, external: true },
-    { label: 'Email', icon: SPRITES.email, detail: email, href: `mailto:${email}`, external: false },
-    { label: 'WhatsApp', icon: SPRITES.whatsapp, detail: whatsappLabel, href: whatsapp, external: true },
-    { label: 'Instagram', icon: SPRITES.instagram, detail: instagramLabel, href: instagram, external: true },
+    { label: 'LinkedIn', detail: 'linkedin.com/in/awaludhi-ardian', href: linkedin, external: true },
+    { label: 'GitHub', detail: githubLabel, href: github, external: true },
+    { label: 'Email', detail: email, href: `mailto:${email}`, external: false },
+    { label: 'WhatsApp', detail: whatsappLabel, href: whatsapp, external: true },
+    { label: 'Instagram', detail: instagramLabel, href: instagram, external: true },
   ]
+  const linkProps = (item: (typeof items)[number]) => ({
+    href: item.href,
+    'data-track': 'contact',
+    'data-track-label': item.label,
+    ...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+  })
 
-  const newTab = (external: boolean) =>
-    external ? (
-      <>
-        <span aria-hidden> ↗</span>
-        <span className="sr-only"> (buka di tab baru)</span>
-      </>
-    ) : null
-
-  // Section Kontak: label pixel di atas, alamat lengkap di bawahnya
   if (detailed) {
+    // Email sudah tampil besar di atas daftar ini, jadi tidak diulang
     return (
-      <ul className={`flex flex-col gap-3 ${className}`}>
-        {items.map((item) => (
-          <li key={item.label}>
-            <a
-              href={item.href}
-              data-track="contact"
-              data-track-label={item.label}
-              className="group -mx-2 flex items-center gap-4 px-2 py-2 hover:bg-checker"
-              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              <PixelSprite map={item.icon} size={3} className="shrink-0 hover-bob" />
-              <span className="min-w-0">
-                <span className="block font-pixel text-label">{item.label}</span>
-                <span className="mt-1 block text-body-lg underline decoration-2 underline-offset-4 [overflow-wrap:anywhere] group-hover:no-underline">
-                  {item.detail}
-                  {newTab(item.external)}
-                </span>
-              </span>
-            </a>
-          </li>
+      <dl className={`divide-y divide-line border-y border-line ${className}`}>
+        {items.filter((item) => item.label !== 'Email').map((item) => (
+          <div key={item.label} className="grid gap-1 py-3.5 sm:grid-cols-[7.5rem_1fr] sm:items-baseline sm:gap-4">
+            <dt className="text-sm text-ink-2">{item.label}</dt>
+            <dd className="min-w-0">
+              <a
+                {...linkProps(item)}
+                className="break-words font-medium underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              >
+                {item.detail}
+                {item.external && <span className="sr-only"> (buka di tab baru)</span>}
+              </a>
+            </dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     )
   }
 
-  // Hero: ikon berjejer saja, nama layanan untuk screen reader & tooltip
+  // Hero: tanpa email (sudah jadi tombol), hanya nama layanan
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
-      {items.map((item) => (
-        <li key={item.label}>
-          <a
-            href={item.href}
-            data-track="contact"
-            data-track-label={item.label}
-            title={item.label}
-            className="group grid size-12 place-items-center border-[3px] border-transparent hover:border-ink hover:bg-checker"
-            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          >
-            <PixelSprite map={item.icon} size={3} className="hover-bob" />
-            <span className="sr-only">
+    <ul className={`flex flex-wrap gap-x-4 gap-y-1 ${className}`}>
+      {items
+        .filter((item) => item.label !== 'Email')
+        .map((item) => (
+          <li key={item.label}>
+            <a
+              {...linkProps(item)}
+              className="inline-flex min-h-11 items-center text-[15px] font-medium underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            >
               {item.label}
-              {item.external ? ' (buka di tab baru)' : ''}
-            </span>
-          </a>
-        </li>
-      ))}
+              {item.external && <span className="sr-only"> (buka di tab baru)</span>}
+            </a>
+          </li>
+        ))}
     </ul>
   )
 }

@@ -1,62 +1,69 @@
+import Image from 'next/image'
 import { profile } from '@/data/profile'
-import { SPRITES } from '@/data/sprites'
-import CodeMonitor from './CodeMonitor'
-import PixelButton from './PixelButton'
-import PixelSprite from './PixelSprite'
-import Reveal from './Reveal'
 import SocialLinks from './SocialLinks'
+import { Container, buttonClass } from './ui'
 
 export default function Hero() {
-  const [first, ...rest] = profile.name.toUpperCase().split(' ')
-
   return (
-    <>
-      <Reveal id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
-        {/* Awan yang melintas di latar */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="drift absolute left-0 top-6" style={{ animationDuration: '24s' }}>
-            <PixelSprite map={SPRITES.cloudBlue} size={6} />
-          </div>
-          <div
-            className="drift absolute left-0 top-[55%]"
-            style={{ animationDuration: '34s', animationDelay: '-14s' }}
+    <section id="top" aria-labelledby="hero-title" className="pb-16 pt-12 md:pb-24 md:pt-20">
+      <Container className="grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-20">
+        <div>
+          <p className="text-[15px] text-ink-2">
+            {profile.name} · {profile.role} · {profile.location}
+          </p>
+          {/* Titik fokus halaman: kalimat Anda sendiri, bukan jargon */}
+          <h1
+            id="hero-title"
+            className="mt-6 max-w-[16ch] font-serif text-[clamp(2.6rem,6.4vw,4.75rem)] leading-[1.02] font-medium tracking-[-0.02em]"
           >
-            <PixelSprite map={SPRITES.cloudPink} size={5} />
+            {profile.headline}
+          </h1>
+          <p className="mt-8 max-w-[54ch] text-lg text-ink-2">{profile.summary}</p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <a href="#karya" className={buttonClass('primary')} data-track="cta_click" data-track-label="Lihat studi kasus (hero)">
+              Lihat studi kasus
+            </a>
+            <a
+              href={`mailto:${profile.links.email}`}
+              className={buttonClass('secondary')}
+              data-track="contact"
+              data-track-label="Email (hero)"
+            >
+              Kirim email
+            </a>
           </div>
         </div>
 
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-4 py-10 md:px-6 md:py-24 lg:grid-cols-[1.3fr_1fr]">
-          <div>
-            <p className="font-pixel text-label-lg">
-              PLAYER 1 — READY<span aria-hidden className="blink">_</span>
-            </p>
-            <h1 id="hero-title" className="mt-6 font-pixel text-h1">
-              <span className="block">{first}</span>{' '}
-              <span className="block">{rest.join(' ')}</span>
-            </h1>
-            <p className="mt-6 font-pixel text-h3">{profile.role}</p>
-            <p className="mt-3 font-pixel text-label">
-              <span className="sr-only">Lokasi: </span>
-              {profile.location.toUpperCase()}
-            </p>
-            <p className="mt-4 max-w-[52ch] text-body-lg">{profile.summary}</p>
+        <aside aria-label="Sekilas" className="flex flex-col gap-8 lg:pt-3">
+          <figure className="flex items-center gap-4 lg:flex-col lg:items-start">
+            <Image
+              src={profile.photo}
+              alt={profile.photoAlt}
+              width={200}
+              height={200}
+              priority
+              className="size-24 rounded-md object-cover lg:size-[200px]"
+            />
+            <figcaption className="text-sm leading-relaxed text-ink-2">
+              <span className="block font-semibold text-ink">Saat ini</span>
+              {profile.currentPosition}
+            </figcaption>
+          </figure>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 p-1 sm:flex sm:flex-wrap sm:gap-5">
-              <PixelButton href="#proyek" className="max-sm:w-full max-sm:gap-2 max-sm:px-2 max-sm:text-[10px]" data-track="cta_click" data-track-label="Lihat proyek (hero)">
-                <span aria-hidden className="max-sm:hidden">▶</span> LIHAT PROYEK
-              </PixelButton>
-              <PixelButton href="#kontak" variant="secondary" className="max-sm:w-full max-sm:gap-2 max-sm:px-2 max-sm:text-[10px]" data-track="cta_click" data-track-label="Hubungi saya (hero)">
-                HUBUNGI SAYA
-              </PixelButton>
-            </div>
+          {/* Angka dari data Anda sendiri (data/profile.ts) */}
+          <dl className="grid grid-cols-3 gap-4 border-t border-line pt-6 lg:grid-cols-1 lg:gap-5">
+            {profile.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse">
+                <dt className="text-sm text-ink-2">{stat.label}</dt>
+                <dd className="tabular font-serif text-3xl font-medium">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
 
-            <SocialLinks className="mt-8" />
-          </div>
-
-          <CodeMonitor size={18} />
-        </div>
-      </Reveal>
-      <div aria-hidden className="checker-strip border-y-4 border-ink" />
-    </>
+          <SocialLinks />
+        </aside>
+      </Container>
+    </section>
   )
 }
