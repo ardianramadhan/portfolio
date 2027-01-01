@@ -1,21 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { Newsreader, Plus_Jakarta_Sans } from 'next/font/google'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import Analytics from '@/components/Analytics'
 import { profile } from '@/data/profile'
 import './globals.css'
 
-// Judul: Newsreader, serif editorial yang dirancang untuk dibaca di layar
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  display: 'swap',
-  variable: '--font-newsreader',
-})
-
-// Isi: Plus Jakarta Sans, buatan foundry Indonesia, sangat jelas di ukuran kecil
+// Plus Jakarta Sans: sans geometris seperti referensi desain, buatan foundry Indonesia
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-jakarta',
 })
@@ -65,27 +57,24 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f3ec' },
-    { media: '(prefers-color-scheme: dark)', color: '#121311' },
-  ],
+  themeColor: '#0b0b14',
   // Agar bottom navbar bisa memakai area aman (home indicator iPhone)
   viewportFit: 'cover',
 }
 
-// Pasang tema sebelum halaman tampil, supaya tidak berkedip terang lalu gelap
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()`
+// Pasang tema sebelum halaman tampil (default gelap), supaya tidak berkedip
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}})()`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${newsreader.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="id" className={jakarta.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <a
           href="#konten"
-          className="sr-only z-[100] rounded bg-ink px-4 py-3 text-sm font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[100] rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Lewati ke konten
         </a>

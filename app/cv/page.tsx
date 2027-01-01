@@ -17,7 +17,7 @@ const site = profile.siteUrl.replace(/^https?:\/\//, '')
 function Section({ title, children, keepTogether = false }: { title: string; children: React.ReactNode; keepTogether?: boolean }) {
   return (
     <section className={`mt-[6mm] ${keepTogether ? 'break-inside-avoid' : ''}`}>
-      <h2 className="border-b border-ink pb-[1.5mm] font-serif text-[13pt] font-medium">{title}</h2>
+      <h2 className="border-b border-ink pb-[1.5mm] text-[12pt] font-bold text-accent">{title}</h2>
       <div className="mt-[3mm]">{children}</div>
     </section>
   )
@@ -34,7 +34,7 @@ export default function CvPage() {
   ]
 
   return (
-    <div className="force-light min-h-dvh bg-bg-2 py-8 print:bg-white print:py-0">
+    <div className="force-light min-h-dvh bg-raise py-8 print:bg-white print:py-0">
       {/* Bar aksi, tidak ikut tercetak */}
       <div className="mx-auto mb-6 flex max-w-[210mm] flex-wrap justify-between gap-4 px-4 print:hidden">
         <Link href="/" className={buttonClass('secondary')}>
@@ -53,7 +53,7 @@ export default function CvPage() {
         <header className="grid grid-cols-[1fr_auto] items-start gap-[8mm]">
           <div>
             <p className="text-[8pt] text-ink-2">Curriculum vitae</p>
-            <h1 className="mt-[1mm] font-serif text-[26pt] leading-[1.1] font-medium tracking-[-0.01em]">{profile.name}</h1>
+            <h1 className="mt-[1mm] text-[24pt] leading-[1.1] font-extrabold tracking-tight">{profile.name}</h1>
             <p className="mt-[2mm] text-[11.5pt] font-semibold text-accent">{profile.role}</p>
             <p className="text-[9.5pt]">{profile.location}, Indonesia</p>
 
@@ -96,7 +96,7 @@ export default function CvPage() {
             {profile.experience.map((item) => (
               <li key={`${item.period}-${item.role}`} className="break-inside-avoid">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-[4mm]">
-                  <h3 className="font-serif text-[12pt] font-medium">{item.role}</h3>
+                  <h3 className="text-[10.5pt] font-bold">{item.role}</h3>
                   <p className="tabular text-[8.5pt] text-ink-2">{item.period}</p>
                 </div>
                 <p className="font-semibold">{item.organization}</p>
@@ -110,7 +110,7 @@ export default function CvPage() {
           <ul className="grid grid-cols-2 gap-x-[8mm] gap-y-[3.5mm]">
             {projects.map((project) => (
               <li key={project.slug} className="break-inside-avoid">
-                <h3 className="font-serif text-[11pt] leading-snug font-medium">{project.title}</h3>
+                <h3 className="text-[10pt] leading-snug font-bold">{project.title}</h3>
                 <p className="text-[8pt] text-ink-2">
                   {project.categories.join(', ')}
                   {project.role ? ` · ${project.role}` : ''}

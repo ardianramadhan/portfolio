@@ -1,33 +1,64 @@
 import { profile } from '@/data/profile'
-import { Container, SectionTitle } from './ui'
+import { TECH_ICONS, techUsage } from '@/lib/tech'
+import BrandIcon from './BrandIcon'
+import { Container, SectionHeading, buttonClass } from './ui'
 
 export default function About() {
-  return (
-    <section id="tentang" aria-labelledby="tentang-title" className="py-16 md:py-24">
-      <Container>
-        <SectionTitle index="03" id="tentang-title" title="Tentang saya" />
+  const usage = techUsage().filter((t) => TECH_ICONS[t.name])
+  const top = usage.slice(0, 6)
+  const max = top[0]?.count ?? 1
+  const shown = new Set(top.map((t) => t.name.toLowerCase()))
+  const others = profile.skills
+    .flatMap((g) => g.items)
+    .filter((item) => !shown.has(item.toLowerCase()) && !shown.has(item.replace('PHP/', '').toLowerCase()))
 
-        <div className="mt-12 grid gap-14 lg:grid-cols-12 lg:gap-12">
-          {/* Prosa dibaca seperti artikel: serif, baris nyaman */}
-          <div className="space-y-6 font-serif text-[1.3rem] leading-[1.6] lg:col-span-7">
+  return (
+    <section aria-label="Tentang dan skill" className="py-14 md:py-20">
+      <Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div id="tentang" className="scroll-mt-24">
+          <SectionHeading id="tentang-title" title="Tentang saya" />
+          <div className="mt-5 space-y-4 text-ink-2">
             {profile.about.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
+          <a href="#pengalaman" className={buttonClass('secondary', 'mt-7')}>
+            Lihat pengalaman kerja
+          </a>
+        </div>
 
-          <div className="lg:col-span-4 lg:col-start-9">
-            <h3 className="text-sm font-semibold">Keahlian</h3>
-            <dl className="mt-4 divide-y divide-line border-y border-line">
-              {profile.skills.map((group) => (
-                <div key={group.title} className="py-4">
-                  <dt className="text-sm text-ink-2">
-                    {group.title.charAt(0) + group.title.slice(1).toLowerCase()}
-                  </dt>
-                  <dd className="mt-1 text-[15px] leading-relaxed">{group.items.join(', ')}</dd>
+        <div id="skill" className="scroll-mt-24">
+          <SectionHeading id="skill-title" title="Skill utama" />
+          <p className="mt-2 text-sm text-ink-2">Panjang bar = jumlah proyek di portofolio ini yang memakai teknologi tersebut.</p>
+
+          <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+            {top.map((tech) => (
+              <li key={tech.name} className="flex items-center gap-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raise">
+                  <BrandIcon icon={TECH_ICONS[tech.name]} className="size-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-semibold">{tech.name}</span>
+                    <span className="tabular text-sm text-ink-2">{tech.count} proyek</span>
+                  </div>
+                  <div aria-hidden className="mt-2 h-1.5 overflow-hidden rounded-full bg-raise">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
+                      style={{ width: `${Math.round((tech.count / max) * 100)}%` }}
+                    />
+                  </div>
                 </div>
-              ))}
-            </dl>
-          </div>
+              </li>
+            ))}
+          </ul>
+
+          {others.length > 0 && (
+            <p className="mt-8 border-t border-line pt-5 text-sm leading-relaxed text-ink-2">
+              <span className="font-semibold text-ink">Juga: </span>
+              {others.join(', ')}
+            </p>
+          )}
         </div>
       </Container>
     </section>

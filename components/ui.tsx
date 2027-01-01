@@ -1,13 +1,13 @@
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 type ButtonVariant = 'primary' | 'secondary'
 
-// Tombol utama memakai aksen (satu-satunya bidang berwarna di halaman); sekunder hanya garis tipis
 const BUTTON_BASE =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[15px] font-semibold transition-colors'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[15px] font-semibold transition-colors'
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-ink hover:bg-ink hover:text-bg',
-  secondary: 'border border-ink-2 text-ink hover:border-ink hover:bg-ink hover:text-bg',
+  primary: 'bg-accent text-accent-ink hover:brightness-110',
+  secondary: 'border border-line bg-card text-ink hover:border-accent-2 hover:text-accent-2',
 }
 
 export function buttonClass(variant: ButtonVariant = 'primary', extra = '') {
@@ -16,31 +16,40 @@ export function buttonClass(variant: ButtonVariant = 'primary', extra = '') {
 
 /** Lebar konten & gutter yang sama di semua section */
 export function Container({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1120px] px-5 md:px-8 ${className}`}>{children}</div>
+  return <div className={`mx-auto w-full max-w-[1200px] px-5 md:px-8 ${className}`}>{children}</div>
 }
 
-/**
- * Judul section bernomor ala daftar isi laporan cetak (motif identitas situs).
- * Nomor memakai serif miring berwarna aksen; judul serif besar.
- */
-export function SectionTitle({
-  index,
-  title,
+/** Judul section seperti referensi: judul di kiri, aksi opsional di kanan */
+export function SectionHeading({
   id,
-  lead,
+  title,
+  action,
 }: {
-  index: string
-  title: string
   id: string
-  lead?: ReactNode
+  title: string
+  action?: { href: string; label: string }
 }) {
   return (
-    <header className="border-t border-line pt-6">
-      <p className="tabular font-serif text-lg italic text-accent">{index}</p>
-      <h2 id={id} className="mt-1 font-serif text-[clamp(2rem,4.2vw,3rem)] leading-[1.1] font-medium tracking-[-0.01em]">
+    <div className="flex items-end justify-between gap-4">
+      <h2 id={id} className="text-2xl font-bold tracking-tight md:text-[1.75rem]">
         {title}
       </h2>
-      {lead && <p className="mt-4 max-w-[60ch] text-ink-2">{lead}</p>}
-    </header>
+      {action && (
+        <Link
+          href={action.href}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-2 hover:underline hover:underline-offset-4"
+        >
+          {action.label}
+          <svg aria-hidden viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </Link>
+      )}
+    </div>
   )
+}
+
+/** Kartu permukaan standar */
+export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`rounded-2xl border border-line bg-card ${className}`}>{children}</div>
 }

@@ -10,10 +10,11 @@ function subscribe(callback: () => void) {
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
   return () => observer.disconnect()
 }
-const getTheme = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+// Default gelap: apa pun selain 'light' dianggap gelap
+const getTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 
 export default function ThemeToggle({ className = '' }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => 'light' as Theme)
+  const theme = useSyncExternalStore(subscribe, getTheme, () => 'dark' as Theme)
   const next: Theme = theme === 'dark' ? 'light' : 'dark'
 
   function toggle() {
@@ -31,7 +32,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       onClick={toggle}
       aria-label={next === 'dark' ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'}
       title={next === 'dark' ? 'Mode gelap' : 'Mode terang'}
-      className={`grid size-11 place-items-center rounded-md text-ink-2 transition-colors hover:bg-bg-2 hover:text-ink ${className}`}
+      className={`grid size-11 place-items-center rounded-lg border border-line text-ink-2 transition-colors hover:border-accent-2 hover:text-ink ${className}`}
     >
       {theme === 'dark' ? (
         // Matahari: beralih ke terang

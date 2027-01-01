@@ -61,9 +61,9 @@ export default function Home() {
       <Navbar />
       <main id="konten" tabIndex={-1} className="outline-none">
         <Hero />
+        <About />
         <Work />
         <Experience />
-        <About />
         <Contact />
       </main>
       <Footer />

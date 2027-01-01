@@ -26,27 +26,27 @@ const src = readFileSync(resolve('data/profile.ts'), 'utf8')
 const field = (name) => src.match(new RegExp(`\\n  ${name}: '([^']+)'`))?.[1] ?? ''
 const name = field('name')
 const role = field('role')
-const location = field('location')
-const headline = field('headline')
 const photo = field('photo')
 const site = (src.match(/NEXT_PUBLIC_SITE_URL \|\| '([^']+)'/)?.[1] ?? '').replace(/^https?:\/\//, '')
 
+const [first, ...rest] = name.split(' ')
 const html = `<!doctype html><html><head>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Plus+Jakarta+Sans:wght@500;600&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&display=block" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#f6f3ec;color:#1b1a17;font-family:'Plus Jakarta Sans',sans-serif;padding:72px 80px;display:flex;flex-direction:column;position:relative}
-.top{display:flex;align-items:center;gap:20px}
-.top img{width:88px;height:88px;border-radius:8px;object-fit:cover}
-.who{font-size:26px;font-weight:600}
-.who small{display:block;font-size:20px;font-weight:500;color:#57524a;margin-top:2px}
-h1{font-family:'Newsreader',serif;font-weight:500;font-size:68px;line-height:1.04;letter-spacing:-.02em;margin-top:auto;max-width:980px}
-.bottom{margin-top:36px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d6cebf;padding-top:22px;font-size:22px;color:#57524a}
-.bottom b{color:#2e5b4c;font-weight:600}
+body{width:1200px;height:630px;color:#f4f4fa;font-family:'Plus Jakarta Sans',sans-serif;padding:72px 80px;display:flex;align-items:center;gap:64px;
+  background:radial-gradient(700px 500px at 88% 30%,rgba(110,92,242,.45),transparent 60%),linear-gradient(160deg,#15142a,#0b0b14)}
+.text{flex:1}
+.hi{display:inline-block;border:1px solid #2e2c4a;background:#13131f;color:#a9a9c2;font-size:22px;font-weight:500;padding:8px 20px;border-radius:999px}
+h1{font-size:84px;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin-top:22px}
+h1 span{background:linear-gradient(90deg,#a99fff,#6e5cf2);-webkit-background-clip:text;color:transparent}
+.role{font-size:32px;font-weight:600;margin-top:14px}
+.site{margin-top:40px;font-size:24px;color:#a99fff;font-weight:600}
+.photo{width:330px;height:330px;border-radius:50%;padding:10px;background:linear-gradient(135deg,#a99fff,#6e5cf2);box-shadow:0 30px 80px -20px rgba(110,92,242,.6)}
+.photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 </style></head><body>
-<div class="top"><img src="${pathToFileURL(resolve('public' + photo)).href}"><div class="who">${name}<small>${role}, ${location}</small></div></div>
-<h1>${headline}</h1>
-<div class="bottom"><span>Portofolio & studi kasus</span><b>${site}</b></div>
+<div class="text"><span class="hi">Halo, saya</span><h1>${first}<br><span>${rest.join(' ')}</span></h1><p class="role">${role}</p><p class="site">${site}</p></div>
+<div class="photo"><img src="${pathToFileURL(resolve('public' + photo)).href}"></div>
 </body></html>`
 
 const dir = mkdtempSync(join(tmpdir(), 'og-'))

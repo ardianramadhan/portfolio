@@ -1,6 +1,6 @@
 # Awaludhi Ardian, Portofolio
 
-Portofolio pribadi bergaya editorial: judul serif Newsreader, isi Plus Jakarta Sans, palet kertas hangat dengan satu aksen hijau tua, serta mode terang dan gelap. Dibuat dengan Next.js (App Router, static export), TypeScript, dan Tailwind CSS v4.
+Portofolio pribadi bergaya profil developer: tema gelap dengan aksen ungu (default) dan mode terang, font Plus Jakarta Sans, skill berbasis bukti (jumlah proyek per teknologi), serta halaman studi kasus per proyek. Dibuat dengan Next.js (App Router, static export), TypeScript, dan Tailwind CSS v4.
 
 ## Menjalankan di lokal
 
@@ -53,10 +53,10 @@ Semua teks ada di folder `data/`. Komponen tidak perlu diubah.
 
 ## Tema & gaya
 
-- Token warna ada di `app/globals.css` (`:root` untuk terang, `[data-theme="dark"]` untuk gelap). Semua pasangan teks lolos WCAG AA.
-- Tema dipasang sebelum halaman tampil (skrip kecil di `app/layout.tsx`) dan disimpan di `localStorage`; tanpa pilihan, mengikuti pengaturan sistem.
-- Tombol & judul section bernomor ada di `components/ui.tsx`.
-- Proyek dengan `featured: true` di `data/projects.ts` tampil besar sebagai studi kasus di beranda; sisanya di daftar "Proyek lainnya".
+- Token warna ada di `app/globals.css` (`:root` untuk gelap/default, `[data-theme="light"]` untuk terang). Semua pasangan teks lolos WCAG AA.
+- Tema dipasang sebelum halaman tampil (skrip kecil di `app/layout.tsx`) dan disimpan di `localStorage`.
+- Proyek dengan `featured: true` di `data/projects.ts` tampil di "Proyek unggulan" beranda (ideal 4); semua proyek ada di `/proyek` dengan filter kategori.
+- Bar "Skill utama" dihitung otomatis dari `stack` tiap proyek (`lib/tech.ts`): menambah proyek langsung memperbarui angkanya. Ikon brand dari paket `simple-icons`.
 
 ## Environment
 
@@ -105,9 +105,9 @@ Karena `output: 'export'`, hasil build di `out/` juga bisa di-host di hosting st
 ## Struktur
 
 ```
-app/          layout, halaman utama, proyek/[slug] (detail proyek), 404, sitemap, robots, ikon, globals.css
-components/   Navbar, Hero, Experience, About, Contact, Footer,
-              Work, ThemeToggle, SocialLinks, Analytics, ClickTracker, ui (tombol & judul section)
+app/          layout, halaman utama, proyek (semua proyek), proyek/[slug] (detail), cv, 404, sitemap, robots, ikon, globals.css
+components/   Navbar, Hero, About, Experience, Contact, Footer,
+              Work, ProjectCard, ProjectsBrowser, ThemeToggle, SocialLinks, BrandIcon, Analytics, ClickTracker, ui
 data/         profile.ts, projects.ts
 public/       cv.pdf, og-image.png
 scripts/      generate-assets.mjs

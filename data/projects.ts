@@ -19,7 +19,7 @@ export type Project = {
   features: string[]
   stack: string[]
   role?: string
-  /** Ditampilkan besar sebagai studi kasus di beranda */
+  /** Ditampilkan di 'Proyek unggulan' beranda (ideal 4 proyek) */
   featured?: boolean
   image?: string
   demoUrl?: string
@@ -152,6 +152,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'zakat-management',
+    featured: true,
     title: 'Zakat 100%: Zakat Management',
     categories: ['Web App', 'Backend', 'API'],
     summary: 'Aplikasi operasional amil zakat: dari pengajuan bantuan sampai penyaluran dan laporan.',

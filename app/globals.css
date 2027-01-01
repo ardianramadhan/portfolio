@@ -1,53 +1,50 @@
 @import "tailwindcss";
 
 /* ===== Token desain =====
-   Editorial & berkelas: kertas hangat, tinta gelap, satu aksen hijau tua (Bogor, kota hujan & Kebun Raya).
-   Nilai warna berganti lewat [data-theme] di <html>; semua pasangan teks lolos WCAG AA (min. 6,2:1). */
+   Gaya profil developer gelap dengan aksen ungu (mengikuti referensi pilihan pemilik situs).
+   Gelap adalah default; mode terang tersedia lewat tombol tema. Semua pasangan teks lolos WCAG AA. */
 :root {
-  --bg: #f6f3ec;
-  --bg-2: #ece6da;
-  --ink: #1b1a17;
-  --ink-2: #57524a;
-  --line: #d6cebf;
-  --accent: #2e5b4c;
+  --bg: #0b0b14;
+  --card: #13131f;
+  --raise: #1b1b2c;
+  --line: #25253a;
+  --ink: #f4f4fa;
+  --ink-2: #a9a9c2;
+  --accent: #6e5cf2; /* bidang tombol: teks putih 4,69:1 */
+  --accent-2: #a99fff; /* aksen sebagai teks: 8,48:1 di latar */
   --accent-ink: #ffffff;
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --bg: #121311;
-  --bg-2: #1b1d1a;
-  --ink: #ece7dc;
-  --ink-2: #a9a497;
-  --line: #30332e;
-  --accent: #8cc3ad;
-  --accent-ink: #0e1a15;
+  --glow: rgba(110, 92, 242, 0.35);
+  --field: #6b6b86; /* batas input: 3,57:1 di kartu */
   color-scheme: dark;
 }
 
-/* Tanpa JS (atribut belum terpasang): ikuti preferensi sistem */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #121311;
-    --bg-2: #1b1d1a;
-    --ink: #ece7dc;
-    --ink-2: #a9a497;
-    --line: #30332e;
-    --accent: #8cc3ad;
-    --accent-ink: #0e1a15;
-    color-scheme: dark;
-  }
+:root[data-theme="light"] {
+  --bg: #f5f5fb;
+  --card: #ffffff;
+  --raise: #ecebf7;
+  --line: #e0dfee;
+  --ink: #13131d;
+  --ink-2: #55556b;
+  --accent: #5b4be0;
+  --accent-2: #5b4be0;
+  --accent-ink: #ffffff;
+  --glow: rgba(91, 75, 224, 0.18);
+  --field: #8a8aa0; /* batas input: 3,37:1 di kartu */
+  color-scheme: light;
 }
 
 /* Dokumen cetak (halaman /cv) selalu terang, apa pun tema pengunjung */
 .force-light {
-  --bg: #f6f3ec;
-  --bg-2: #ece6da;
-  --ink: #1b1a17;
-  --ink-2: #57524a;
-  --line: #d6cebf;
-  --accent: #2e5b4c;
+  --bg: #f5f5fb;
+  --card: #ffffff;
+  --raise: #ecebf7;
+  --line: #e0dfee;
+  --ink: #13131d;
+  --ink-2: #55556b;
+  --accent: #5b4be0;
+  --accent-2: #5b4be0;
   --accent-ink: #ffffff;
+  --field: #8a8aa0;
   color-scheme: light;
   color: var(--ink);
 }
@@ -55,17 +52,19 @@
 @theme inline {
   --color-*: initial;
   --color-bg: var(--bg);
-  --color-bg-2: var(--bg-2);
+  --color-card: var(--card);
+  --color-raise: var(--raise);
+  --color-line: var(--line);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --color-accent-ink: var(--accent-ink);
+  --color-field: var(--field);
   --color-white: #ffffff;
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -80,7 +79,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 1.0625rem; /* 17px */
+  font-size: 1rem;
   line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -88,9 +87,9 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-2);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 ::selection {
@@ -98,9 +97,15 @@ body {
   color: var(--accent-ink);
 }
 
-/* Angka rata lebar untuk periode & indeks */
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Pola titik di belakang foto hero (dekorasi dari referensi desain) */
+.dot-grid {
+  background-image: radial-gradient(var(--ink-2) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+  opacity: 0.35;
 }
 
 /* Ruang untuk bottom navbar di mobile (lihat Navbar.tsx) */
@@ -118,13 +123,16 @@ body {
 @media print {
   /* Cetakan selalu terang, termasuk saat tema gelap aktif */
   :root,
-  :root[data-theme="dark"] {
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
     --bg: #ffffff;
-    --bg-2: #f3f0ea;
-    --ink: #111111;
-    --ink-2: #4a463f;
-    --line: #cfc8ba;
-    --accent: #2e5b4c;
+    --card: #ffffff;
+    --raise: #f1f0f8;
+    --line: #dcdbe8;
+    --ink: #111118;
+    --ink-2: #4b4b5e;
+    --accent: #5b4be0;
+    --accent-2: #5b4be0;
   }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
